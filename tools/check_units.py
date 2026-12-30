@@ -3,7 +3,8 @@
 Evidence: `attested` text must appear word for word in the cited dictionary entry;
 `adapted` must cite an entry and state the change; each frame of a `composed` line
 must occur in at least 3 different dictionary examples. `pending` is never shown.
-Passing means "supported by evidence", not "confirmed natural by a Korean speaker".
+Placement answers: every word form must be supported by dictionary examples or, for
+polite and noun forms, by their parts. Passing means "supported by evidence", not "confirmed natural by a Korean speaker".
 """
 import collections, csv, gzip, re, sys
 from pathlib import Path
@@ -58,7 +59,7 @@ for c, (band, _) in concepts.items():
 def norm(s):
     return re.sub(r"[\s.,!?~…'\"]", "", s)
 
-def check_line(where, x, allowed):
+def check_line(where, x, allowed, max_level=2):
     stats[x["status"]] += 1
     ko, status = x["ko"], x["status"]
     if status == "pending":
@@ -89,8 +90,8 @@ def check_line(where, x, allowed):
             continue
         w = t.form + ("다" if tag in ("VV", "VA") else "")
         joined = t.form + (toks[i + 1].form if i + 1 < len(toks) else "")  # 선생+님, 친절+하(다)
-        if min(levels.get(k, 9) for k in (w, joined, joined + "다")) > 2 and w not in allowed and x.get("use") != "recognise-only":
-            problems.append(f"{where}: word above level 2 not declared: {w}")
+        if min(levels.get(k, 9) for k in (w, joined, joined + "다")) > max_level and w not in allowed and x.get("use") != "recognise-only":
+            problems.append(f"{where}: word above level {max_level} not declared: {w}")
 
 def check_answers(where, x):
     if "accept" not in x:
@@ -120,7 +121,72 @@ for path in sorted((ROOT / "content/units").glob("*.yaml")):
     for x in u["exercises"] + u["retest"]:
         check_answers(x.get("id", u["id"] + " retest"), x)
 
-print(dict(stats))
+# Placement questions
+words = collections.Counter()
+for text in all_text:
+    ws = [w.strip(".,!?\"'~… ") for w in text.replace("/", " ").split()]
+    words.update(set(ws))
+KINDS = ("right", "near", "wrong", "unsure")
+starts = collections.Counter(w[:n] for w in words for n in range(2, len(w) + 1))
+final = lambda w: (ord(w[-1]) - 0xAC00) % 28 > 0
+
+def supported(w):
+    """The dictionary's examples are mostly plain style, so judge polite and noun forms by their parts."""
+    if words[w] >= MIN_HITS or (w[-1] == "요" and starts[w[:-1]] >= MIN_HITS): return True   # 더워요 by 더워-
+    if w.endswith("으러") and starts[w[:-1]] >= MIN_HITS: return True                          # 읽으러 by 읽으-
+    if (m := re.fullmatch(r"(.+?)(해요|했어요)", w)) and m[1] in levels and starts[m[1] + "했"] + starts[m[1] + "하"] >= MIN_HITS: return True
+    m = re.fullmatch(r"(.+?)(이에요|예요|하고|보다)", w)
+    return bool(m and m[1] in levels and (m[2] in ("하고", "보다") or final(m[1]) == (m[2] == "이에요")))
+
+def judge(q, answer, macros):
+    """right, near, wrong or unsure. `right` is tried first, so a mistake pattern cannot override it."""
+    a = norm(answer)
+    fill = lambda p: re.sub(r"\{(\w+)\}", lambda m: macros[m[1]], p)
+    for kind in ("right", "near"):
+        if kind in q and re.fullmatch(fill(q[kind]), a): return kind
+    match = re.fullmatch if q.get("type") == "fill" else re.search
+    return "wrong" if any(match(p, a) for p in q["wrong"]) else "unsure"
+
+bank = yaml.safe_load((ROOT / "content/placement/patterns.yaml").read_text("utf-8"))
+with open(ROOT / "content/placement/blueprint.csv", encoding="utf-8") as f:
+    need = {r["concept"] for r in csv.DictReader(f) if r["sitting"] == "2"}
+CAUSES = {"particle", "conjugation", "spelling", "word choice", "word order", "register", "tense/aspect"}
+per, seen_ids, tested = collections.Counter(), set(), collections.Counter()
+taught_text = {norm(x["ko"]) for p in (ROOT / "content/units").glob("*.yaml")
+               for u in [yaml.safe_load(p.read_text("utf-8"))] for x in u["dialogue"] + u["more_examples"]}
+for q in bank["questions"]:
+    where = f"placement {q['id']}"
+    per[q["id"][:3]] += 1
+    if q["id"] in seen_ids: problems.append(f"{where}: repeated id")
+    seen_ids.add(q["id"])
+    if norm(q["answer"]) in taught_text: problems.append(f"{where}: answer already appears in a lesson")
+    if set(q["wrong"].values()) - CAUSES: problems.append(f"{where}: unknown error cause")
+    if q.get("type") == "fill" and q["line"].replace("___", q["tests"]["right"][0]) != q["answer"]:
+        problems.append(f"{where}: gap and answer do not fit")
+    if q.get("type") != "fill" and judge(q, q["answer"], bank["macros"]) != "right":
+        problems.append(f"{where}: own answer not accepted")
+    check_line(where, {"ko": q["answer"], "status": "composed", "frames": ["."]}, set(q.get("extra", [])), 1)
+    stats["composed"] -= 1
+    ws = [w.strip(".,!?") for w in q["answer"].split()]
+    for w in ws:
+        if not supported(w): problems.append(f"{where}: no support for '{w}'")
+    for kind, examples in q["tests"].items():
+        for a in examples:
+            tested[kind] += 1
+            got = judge(q, a, bank["macros"])
+            if got != kind: problems.append(f"{where}: '{a}' judged {got}, expected {kind}")
+    if not all(q["tests"].get(k) for k in ("right", "wrong", "unsure")): problems.append(f"{where}: missing test answers")
+by_id = {q["id"]: q for q in bank["questions"]}
+for i, examples in bank["never_wrong"].items():
+    if i not in by_id: problems.append(f"placement {i}: no such question"); continue
+    for a in examples:
+        tested["natural alternatives"] += 1
+        if judge(by_id[i], a, bank["macros"]) == "wrong": problems.append(f"placement {i}: natural answer judged wrong: {a}")
+for c in need | set(per):
+    if per[c] != 2 or c not in need: problems.append(f"placement: {c} has {per[c]} questions, needs 2 in sitting 2")
+
+print(dict(+stats))
+print("placement questions:", len(bank["questions"]), "answers tested:", dict(tested))
 print(f"{len(problems)} problems")
 print("\n".join(problems))
 sys.exit(bool(problems))

@@ -55,7 +55,7 @@ Spacing is reported but does not fail an answer. An error becomes a **pattern** 
 
 ## 6. Placement
 
-Short sittings covering history, words, patterns, sentences, reading, listening and speaking. Full design in `PLACEMENT_PLAN.md`; questions in `content/placement/blueprint.csv`.
+Short sittings covering words, patterns, sentences, reading, listening and speaking. Full design in `PLACEMENT_PLAN.md`; questions in `content/placement/blueprint.csv`.
 
 - Simple rules over the concept graph, not a statistical test model, which would need data from many learners.
 - Each skill gets its own result and confidence label. No overall score.

@@ -33,7 +33,7 @@ Status: first pass complete, 2026-12-30. **Not finished:** see "Limits".
 
 ## Things the brief did not mention
 
-- **Use the study already done.** Import Anki history and mark textbook chapters covered, so placement starts from evidence.
+- **Use the study already done.** Import Anki history and mark textbook chapters covered, so placement starts from evidence. **Update:** dropped at the learner's request; the test adapts instead.
 - **Listening debt.** Silent sessions build reading and writing only. The app should record that and rebalance when sound is possible.
 - **Repeating heard sentences** as a speaking test. Validated for Korean (L17), short, and possible without AI. The learner compares the recording against a checklist.
 - **Your own voice over time.** Repeat the same speaking task every few months. More convincing than any score.

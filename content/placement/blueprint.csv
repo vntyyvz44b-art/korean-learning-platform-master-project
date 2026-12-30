@@ -43,7 +43,7 @@ g32,2,type sentence,Say why you are going to a shop,-(으)러 without a movement
 g33,2,type sentence,Describe a person's action in a picture now,있다 with wrong form
 g34,2,type sentence,Say what you must do by tomorrow,-고 싶다 for obligation
 g35,2,type sentence,Suggest doing something together,statement in place of suggestion
-g36,2,choose and explain,What does the waiter's 주문하시겠어요? do?,read as plain future
+g36,2,set phrase and guess,What to say before a meal; react to food not yet tasted,잘 먹었습니다 or 맛있어요
 g37,2,join sentences,Before and after eating,past form before 전에
 g38,3,rewrite,"Same sentence, now about a grandparent",honouring yourself
 g39,3,rewrite,해요 sentence into an announcement,습니다 after a vowel

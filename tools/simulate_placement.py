@@ -19,6 +19,8 @@ needs = {c[0]: [] if c[3] == "-" else [x.strip() for x in c[3].split(",")]
          for c in table("docs/CURRICULUM_MAP.md", 6) if re.fullmatch(r"g\d\d", c[0])}
 units = [[x for x in c[2].replace(" ", "").split(",") if x[0] == "g"]
          for c in table("docs/UNIT_PLAN.md", 4) if re.fullmatch(r"u\d\d", c[0])]
+LATER = {"g38", "g39", "g40"}                                 # asked in sitting 3
+units = [u for u in ([g for g in u if g not in LATER] for u in units) if u]
 band1 = [g for u in units for g in u]
 
 def before(g, seen=None):
@@ -54,27 +56,40 @@ def full(knows, confirm):
     for g in band1: r.test(g, confirm)
     return r
 
-def adaptive(knows, start, confirm):
-    r = Run(knows); todo = list(range(len(units))); done = set()
-    def unit(i):
-        done.add(i)
-        got = [r.test(g, confirm) for g in units[i]]
-        return sum(got) / len(got) >= .5
+def locate(r, confirm):
+    """Find a starting unit without asking about history: halve the range with one pattern per unit."""
+    lo, hi = 0, len(units) - 1
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if r.test(units[mid][0], confirm): lo = mid
+        else: hi = mid - 1
+    return lo
+
+def adaptive(knows, start, confirm, fails=2, floor=False):
+    r = Run(knows)
+    if start is None: start = locate(r, confirm)
+    unit = lambda i: sum([r.test(g, confirm) for g in units[i]]) / len(units[i])
     i, misses = start, 0
-    while i < len(units) and misses < 2:                      # climb until two units in a row fail
-        misses = 0 if unit(i) else misses + 1; i += 1
+    while i < len(units) and misses < fails:                  # climb until this many units in a row fail
+        misses = 0 if unit(i) >= .5 else misses + 1; i += 1
+    empty = 0
     for i in range(start - 1, -1, -1):                        # then go down, skipping what passes imply
         implied = set().union(*[before(g) for g, v in r.res.items() if v == "yes"] or [set()])
+        got = []
         for g in reversed(units[i]):
             if g in implied and g not in r.res: r.res[g] = "likely"
-            else: r.test(g, confirm)
+            else: got.append(r.test(g, confirm))
+        empty = empty + 1 if got and not any(got) else 0
+        if floor and empty == 2: break
     return r
 
 print(f"{len(band1)} patterns, {N} learners per row")
 print(f"{'method':<34}{'learner':<10}{'questions (90th pct)':<22}{'gap called known':<18}{'gap only likely':<17}{'known called gap':<18}not reached")
 for name, f in (("everything, one question", lambda k: full(k, None)), ("everything, retry misses", lambda k: full(k, "wrong")),
                 ("everything, best of three", lambda k: full(k, "both")),
-                ("adaptive from unit 5, retry misses", lambda k: adaptive(k, 4, "wrong"))):
+                ("fixed start at unit 5", lambda k: adaptive(k, 4, "wrong")),
+                ("finds own start, stop after 2", lambda k: adaptive(k, None, "wrong", 2, True)),
+                ("finds own start, stop after 1", lambda k: adaptive(k, None, "wrong", 1, True))):
     for kind in ("new", "studied", "patchy", "finished"):
         random.seed(1); q, fp, lk, fn, nr, gaps, known = [], 0, 0, 0, 0, 0, 0
         for _ in range(N):
