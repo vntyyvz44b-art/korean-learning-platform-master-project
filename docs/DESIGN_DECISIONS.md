@@ -33,3 +33,7 @@ Add new entries. Do not rewrite old ones; mark them superseded.
 | 27 | 2026-12-30 | Hallym syllable set not used; its creator will not be contacted | Learner's decision; licence asks for notice before use | Learner changes it |
 | 28 | 2026-12-30 | No history questions in placement; it finds its own starting unit | Learner's decision. Simulation: shorter for beginners, no less accurate | – |
 | 29 | 2026-12-30 | "I don't know" ends a pattern at once, with no second question. A pattern whose answers could not be judged is shown as *unclear*, not as a gap | Halves the test for a new learner in simulation; an unjudged answer is not evidence of a gap | Trial results show people say it too readily |
+| 30 | 2026-12-30 | Practice gives a hint for the exact mistake before the answer, and repeats a miss once at the end | Prompted self-correction beats being handed the answer (L9) | Learner finds it tiring |
+| 31 | 2026-12-30 | Good Korean that avoids the target pattern is never a miss; the page asks for the pattern again | Marking natural Korean wrong would teach something false | – |
+| 32 | 2026-12-30 | Practice records are events that are only added. Two devices are merged by keeping both | Nothing is lost when phone and tablet are both used | – |
+| 33 | 2026-12-30 | Which patterns a learner lacks is personal. File names, page text and notes here stay neutral about it | The repository is public | – |

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Korean pattern practice</title>
+<meta name="claude:search" content="Short written Korean grammar practice. A person learns one pattern at a time, types answers in Hangul, gets a hint before the answer, and later reviews mixed questions on spaced days. Bold yellow, white and blue page. Also called grammar drills, exercises or spaced review.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14130f);--ink:light-dark(#17171c,#f6f0df);--field:light-dark(#ffc933,#3d2f00);--blue:light-dark(#1c3fd0,#a9b8ff);--on:light-dark(#fff,#14130f);--red:light-dark(#b81f1f,#ff9c8f);--soft:light-dark(#f1efe8,#24221b);--line:light-dark(#8a8778,#7d7865)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gothic A1","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.band{padding:clamp(24px,5vw,56px) max(5vw,18px)}.band>*{max-width:760px;margin-inline:auto}
+.field{background:var(--field)}
+h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(32px,7vw,50px);line-height:1.08;font-weight:800}h2{font-size:clamp(23px,4.6vw,30px);line-height:1.25;font-weight:800}h3{font-size:18px}
+#q-ask{font-size:clamp(23px,5vw,34px);line-height:1.35;font-weight:800;margin:0}
+#q-line{font-size:clamp(22px,5vw,32px);margin:.6em 0 0}
+button{font-family:inherit;font-weight:600;font-size:17px;line-height:1.3;min-height:48px;padding:10px 20px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+button.main{background:var(--blue);color:var(--on)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button.plain{border-color:transparent;padding-inline:8px;text-decoration:underline;text-underline-offset:4px}
+.field button.plain{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,textarea{width:100%;font-family:inherit;font-size:clamp(21px,5vw,27px);line-height:1.4;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:12px 14px}
+textarea{font-size:16px;min-height:76px;margin-top:8px}
+label{display:block;font-weight:600;margin-bottom:8px}
+form .row{margin-top:16px}#hint{color:var(--red);font-weight:600;min-height:1.6em;margin:8px 0 0}
+#words dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:12px 0 0}dt{font-weight:800}dd{margin:0}
+.meta{font-size:15px;margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.meta button{min-height:44px}
+.bar{flex:1;height:10px;border-radius:5px;background:light-dark(#fff,#14130f);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.ko{font-size:21px;line-height:1.45}.small{font-size:15px}
+#list{list-style:none;margin:0 auto;padding:0}#list button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;text-align:left;padding:16px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;color:var(--ink);font-weight:400}
+#list b{font-size:21px}#list span{font-size:15px}#list .s{font-weight:600;color:var(--blue);text-align:right;align-self:center;grid-row:1/3;grid-column:2;max-width:9.5em}
+.rule{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 18px;margin-bottom:0}.rule dt{font-weight:400}.rule dd{font-weight:800;font-size:19px}
+.ex{border-top:1px solid var(--line);padding:12px 0}.ex p{margin:0}
+#opts{display:grid;gap:10px}#opts button{text-align:left;color:var(--ink);font-size:20px;border-color:var(--line)}#opts .yes{border-color:var(--blue);background:var(--blue);color:var(--on)}#opts .no{border-color:var(--red);color:var(--red)}
+#fb{background:var(--soft);border-radius:12px;padding:14px 18px;margin-top:14px}#fb p{margin:0 0 6px}#fb p:last-child{margin:0}#fb .row{margin-top:10px}
+.good{color:var(--blue);font-weight:800}.bad{color:var(--red);font-weight:800}
+</style></head><body>
+<main id="home"><div class="band field"><h1 id="today"></h1><p id="todaysub"></p>
+<div class="row"><button class="main" id="go">Start</button><button class="plain" id="mix" hidden>Mixed practice</button></div>
+<p class="small" id="sync" role="status" style="margin-top:14px"></p></div>
+<div class="band"><ul id="list"></ul>
+<p class="small" style="margin-top:22px">The example sentences come from the National Institute of Korean Language's learner's dictionary (한국어기초사전, CC BY-SA 2.0 KR). The English, explanations and practice questions were written with AI, and no Korean speaker has checked them. If a mark looks wrong, tap “I disagree”.</p>
+<p class="small">This is typing practice, so it can't show how well you hear or say these patterns. Your answers are saved in this private page, where Claude can read them when you ask.</p></div></main>
+
+<main id="intro" hidden><div class="band field"><p class="meta"><button class="plain" data-home>All patterns</button></p><h1 id="i-title" lang="ko"></h1><p id="i-job"></p>
+<dl class="rule" id="i-rule"></dl></div>
+<div class="band"><p id="i-watch"></p><h2>In real sentences</h2><div id="i-ex"></div>
+<div class="row" style="margin-top:18px"><button class="main" id="i-go">Practise</button></div></div></main>
+
+<main id="quiz" hidden><div class="band field"><p class="meta"><button class="plain" data-home>Stop</button><span class="bar" role="progressbar" aria-label="Progress" aria-valuemin="0" aria-valuemax="100" id="bar"><i></i></span><span id="count"></span></p>
+<p class="small" id="q-kind" style="margin:0 auto 4px"></p><p id="q-ask"></p></div>
+<div class="band"><div id="opts" role="group" aria-label="Answers"></div>
+<form id="form" autocomplete="off"><label for="answer" id="lab"></label>
+<input id="answer" lang="ko" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+<div class="row"><button class="main" id="check">Check</button><button type="button" id="give">Show the answer</button></div></form>
+<div id="fb" role="status" hidden></div>
+<div class="row" style="margin-top:14px"><button class="main" id="next" hidden>Next</button></div>
+<div id="words" style="margin-top:14px" class="row"><button class="plain" id="show" aria-expanded="false">Show words</button><button class="plain" id="peek" aria-expanded="false">Show the rule</button></div><dl id="dl" hidden></dl><dl class="rule" id="r-rule" hidden style="margin-top:12px"></dl></div></main>
+
+<main id="done" hidden><div class="band field"><h1 id="d-title"></h1><p id="d-sum"></p><div class="row"><button class="main" data-home id="d-home">Back to all patterns</button></div></div>
+<div class="band" id="d-body"></div></main>
+
+<script src="engine.js"></script><script src="core.js"></script>
+<script>{
+const $ = i => document.getElementById(i), KEY = "korean-pattern-practice", P = Practice;
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), ko = s => `<span class="ko" lang="ko">${esc(s)}</span>`;
+const rule = L => L.rule.map(([a, b]) => `<dt>${esc(a)}</dt><dd lang="ko">${esc(b)}</dd>`).join("");
+let data, sessions = {}, cur = null, db = null, run = null, view = "home", chain = Promise.resolve(), waiting = new Set(), solvedAt = 0;
+const lesson = id => data.lessons.find(L => L.id === id.slice(0, 3)), evs = () => P.events(sessions);
+const question = id => { const L = lesson(id); for (const k of ["choose", "forms", "make", "later"]) { const q = L[k].find(x => x.id === id); if (q) return { q, L, kind: k }; } };
+const show = v => { view = v; for (const x of ["home", "intro", "quiz", "done"]) $(x).hidden = x !== v; scrollTo(0, 0); hot(); };
+const hot = () => window.claude?.hot?.snapshot(() => ({ run, view, sid: cur?.id, draft: $("answer").value }));
+
+function add(e) {                                             // the only way anything is recorded
+  if (!cur) cur = { id: "s" + Date.now() + Math.random().toString(36).slice(2, 6), events: [] };
+  cur.events.push({ t: Date.now(), ...e }); cur.updated = Date.now(); sessions[cur.id] = cur; save([cur.id]);
+}
+function save(ids) {
+  let local = true; try { localStorage.setItem(KEY, JSON.stringify(sessions)); } catch { local = false; }
+  const fallback = local ? "Saved on this device." : "Not saved. Keep this page open.";
+  if (!db) return void ($("sync").textContent = fallback);
+  const busy = waiting.size; ids.forEach(id => waiting.add(id)); if (busy) return;      // several quick answers become one write
+  chain = chain.then(async () => { const now = [...waiting]; waiting.clear(); for (const id of now) await db.doc("sessions/" + id).set(JSON.parse(JSON.stringify(sessions[id]))); })
+    .then(() => { $("sync").textContent = "Saved for your phone and tablet."; }, () => { $("sync").textContent = fallback; });
+}
+async function sync() {
+  if (!db) return;
+  try {
+    const snap = await db.collection("sessions").orderBy("updated", "desc").limit(1000).get(), far = {};
+    for (const d of snap.docs) { const x = JSON.parse(JSON.stringify(d.data())); if (Array.isArray(x.events)) far[x.id] = x; }
+    sessions = P.merge(sessions, far); if (cur) cur = sessions[cur.id] || cur;
+    const mine = Object.keys(sessions).filter(id => !far[id] || far[id].events.length < sessions[id].events.length);
+    if (!snap.metadata?.fromCache && mine.length) save(mine); else try { localStorage.setItem(KEY, JSON.stringify(sessions)); } catch {}
+    if (view === "home") home();
+  } catch { /* this device's copy still works */ }
+}
+const when = n => n <= 0 ? "Review now" : n === 1 ? "Review tomorrow" : `Review in ${n} days`;
+function home() {
+  const ev = evs(), now = Date.now(), st = data.lessons.map(L => [L, P.status(L.id, ev, now)]), due = P.reviewQueue(data.lessons, ev, now);
+  const next = st.find(([, s]) => s.state === "started") || st.find(([, s]) => s.state === "new"), learnt = st.filter(([, s]) => s.inDays !== null);
+  const doneToday = ev.some(e => e.done && P.day(e.t) === P.day(now));
+  $("today").textContent = due.length ? "Time for a quick review" : next ? next[1].state === "started" ? "Carry on where you stopped" : doneToday ? "One done today" : learnt.length ? "Ready for the next one" : "Practise these patterns" : "Nothing due today";
+  $("todaysub").textContent = due.length ? `${due.length} questions from patterns you've practised. About ${Math.max(1, Math.round(due.length / 2))} to ${due.length} minutes.`
+    : next ? doneToday && next[1].state === "new" ? `You can stop here. If you want another, next is ${next[0].title}.` : `${next[0].title}: ${next[0].job.toLowerCase()}. About 5 to 10 minutes.`
+    : `The next review is ${when(Math.min(...learnt.map(([, s]) => s.inDays))).replace("Review ", "")}.`;
+  $("go").textContent = due.length ? "Start the review" : next?.[1].state === "started" ? "Carry on" : "Start"; $("go").hidden = !due.length && !next;
+  $("go").onclick = () => due.length ? start({ mode: "review", queue: due }) : next[1].state === "started" ? practise(next[0]) : intro(next[0]);
+  $("mix").hidden = learnt.length < 2 || !!due.length;
+  $("list").innerHTML = st.map(([L, s]) => `<li><button data-lesson="${L.id}"><b lang="ko">${esc(L.title)}</b><span>${esc(L.job)}</span><span class="s">${{ new: "New", started: "Started", practised: "Practised", remembered: "Remembered", kept: "Kept 3+ weeks" }[s.state]}${s.inDays !== null ? "<br>" + when(s.inDays) : ""}</span></button></li>`).join("");
+}
+function intro(L) {
+  $("i-title").textContent = L.title; $("i-job").textContent = L.job + "."; $("i-rule").innerHTML = rule(L); $("i-watch").textContent = L.watch;
+  $("i-ex").innerHTML = L.examples.map(e => `<div class="ex"><p>${ko(e.ko)}</p><p>${esc(e.en)}</p></div>`).join("");
+  $("i-go").onclick = () => practise(L); show("intro");
+}
+const practise = L => start({ mode: "lesson", lesson: L.id, queue: P.lessonQueue(L, evs()) });
+function start(r) { run = { i: 0, results: [], again: [], ...r }; if (!run.queue.length) return finish(); show("quiz"); ask(); }
+
+function ask(draft = "") {
+  const id = run.queue[run.i], { q, L, kind } = question(id), typed = kind !== "choose";
+  Object.assign(run, { id, misses: 0, hint: 0, words: 0, solved: false, first: null, last: "", since: Date.now() });
+  const pct = Math.round(100 * run.i / run.queue.length); $("bar").firstChild.style.width = pct + "%"; $("bar").setAttribute("aria-valuenow", pct); $("count").textContent = `${run.i + 1} of ${run.queue.length}`;
+  $("q-kind").textContent = run.again.includes(id) ? "Once more" : kind === "choose" ? "Choose" : kind === "forms" ? L.form_ask : "Say it in Korean";
+  $("q-ask").innerHTML = kind === "forms" ? `<span lang="ko">${esc(q.base.replace("___", " ____ "))}</span><br><span style="font-weight:400;font-size:.7em">${esc(q.en)}</span>` : esc(q.ask);
+  $("form").hidden = !typed; $("opts").hidden = typed; $("words").hidden = !typed; $("fb").hidden = true; $("next").hidden = true; $("check").textContent = "Check"; $("give").hidden = false;
+  $("lab").textContent = q.type === "fill" ? "Only the missing part" : "Type your answer"; $("answer").value = draft;
+  $("dl").hidden = $("r-rule").hidden = true; $("show").hidden = !q.words?.length; $("show").textContent = "Show words"; $("peek").textContent = "Show the rule";
+  $("dl").innerHTML = (q.words || []).map(([k, e]) => `<dt lang="ko">${esc(k)}</dt><dd>${esc(e)}</dd>`).join(""); $("r-rule").innerHTML = rule(L);
+  if (typed) $("answer").focus({ preventScroll: true });
+  else $("opts").innerHTML = q.options.map((o, i) => [Math.random(), i, o]).sort((a, b) => a[0] - b[0]).map(([, i, o]) => `<button data-opt="${i}" ${/[가-힣]/.test(o) ? 'lang="ko"' : ""}>${esc(o)}</button>`).join("");
+  scrollTo(0, 0); hot();
+}
+function say(html, flag) {
+  $("fb").innerHTML = html + (flag ? `<div class="row"><button type="button" class="plain" id="flag">I disagree</button></div>` : ""); $("fb").hidden = false;
+  if (flag) $("flag").onclick = () => { add({ flag: run.id, a: run.last }); $("flag").replaceWith(Object.assign(document.createElement("p"), { textContent: "Noted. This one will be checked when Claude reads your results." })); };
+  $("fb").scrollIntoView({ block: "nearest" });
+}
+function solve(r, html, flag) {                               // r is the result of the first try
+  const { q, L } = question(run.id); run.solved = true; solvedAt = Date.now();
+  const e = { q: run.id, r, h: run.hint, w: run.words, ms: Date.now() - run.since, ...(run.x ? { x: run.x } : {}), ...(run.last ? { a: run.last } : {}) }; delete run.x;
+  const repeat = run.again.includes(run.id); add(repeat ? { ...e, again: 1 } : e);
+  if (!repeat) {
+    run.results.push({ q: run.id, r, h: run.hint });
+    if (["wrong", "shown", "differs", "mispick"].includes(r)) { run.again.push(run.id); run.queue.push(run.id); }     // one more go at the end
+    if (run.mode === "review") {
+      const mine = run.results.filter(x => lesson(x.q) === L), planned = new Set(run.queue.filter(x => lesson(x) === L)).size;
+      if (mine.length === planned) add({ rev: L.id, ok: P.reviewOk(mine) });
+    }
+  }
+  say(html, flag); $("check").textContent = "Next"; $("give").hidden = true; if ($("form").hidden) { $("next").hidden = false; $("next").focus({ preventScroll: true }); } hot();
+}
+const model = q => `<p>${ko(q.type === "fill" ? q.base.replace("___", q.answer) : q.answer)}</p>`;
+function check() {
+  if (run.solved) { if (Date.now() - solvedAt > 450) step(); return; }
+  const { q } = question(run.id), text = $("answer").value.trim();
+  if (/\d/.test(text)) return say("<p>Write the numbers in Korean words.</p>");
+  if (!Engine.norm(text)) return say("<p>Type your answer in Hangul. If you're stuck, open the rule or the words.</p>");
+  const j = P.judge(q, text, data.macros); if (!run.first) run.last = text;
+  if (j.kind === "other") return say(`<p>${esc(q.other_note || `That's good Korean too. This time, try it with ${lesson(run.id).title}.`)}</p>`);
+  if (P.good(j.kind)) {
+    const same = Engine.norm(text) === Engine.norm(q.answer), late = !!run.first;
+    return solve(run.first || j.kind, `<p class="good">${late ? "That's it now." : j.kind === "near" ? "Right. Check the spelling:" : "Right."}</p>` + (j.kind === "near" ? model(q) : same ? "" : `<p>You could also say:</p>${model(q)}`));
+  }
+  if (j.kind === "unsure") {
+    run.first ||= "unsure"; run.last = text;
+    say(`<p><b>I can't tell if this is right.</b> Compare it with this answer:</p>${model(q)}<div class="row"><button type="button" id="same">Mine works too</button><button type="button" id="diff">Mine was different</button></div>`);
+    $("same").onclick = () => solve(run.first === "unsure" ? "same" : run.first, "<p>OK. It won't count for or against you.</p>");
+    $("diff").onclick = () => solve(run.first === "unsure" ? "differs" : run.first, `<p>You'll get it once more at the end.</p>${model(q)}`);
+    return;
+  }
+  run.first ||= "wrong"; if (!run.misses) run.x = j.cause; run.misses++;
+  if (run.misses > 2) return solve(run.first, `<p class="bad">Not yet. Here's the answer:</p>${model(q)}<p>You'll get it once more at the end.</p>`, true);
+  say(`<p class="bad">Not quite.</p><p>${esc(data.hints[j.cause])}</p>`, true); $("answer").focus({ preventScroll: true });
+}
+function step() {
+  run.i++; if (run.i >= run.queue.length) return finish(); ask();
+}
+function finish() {
+  const L = run.lesson && lesson(run.lesson); if (L) add({ done: L.id });
+  const typed = run.results.filter(x => question(x.q).kind !== "choose"), ok = typed.filter(x => P.good(x.r) && !x.h).length, miss = run.results.filter(x => ["wrong", "shown", "differs", "mispick"].includes(x.r));
+  $("d-title").textContent = run.mode === "lesson" ? "Lesson done" : "Review done";
+  $("d-sum").textContent = (typed.length ? `You typed ${ok} of ${typed.length} right first time without opening the rule. ` : "") + (L ? P.status(L.id, evs(), Date.now()).inDays === 1 ? "It comes back tomorrow with new questions, which is when you'll see whether it stuck." : "" : "Anything you missed comes back tomorrow.");
+  $("d-body").innerHTML = miss.length ? `<h2>Worth another look</h2>` + miss.map(x => { const { q, kind } = question(x.q); return `<div class="ex"><p>${esc(kind === "forms" ? q.base.replace("___", "____") + " (" + q.en + ")" : q.ask)}</p><p>${ko(kind === "choose" ? q.options[0] : q.answer)}</p>${q.why ? `<p class="small">${esc(q.why)}</p>` : ""}</div>`; }).join("") : "<h2>Nothing missed</h2>";
+  run = null; cur = null; show("done");
+}
+$("form").onsubmit = e => { e.preventDefault(); check(); };
+$("answer").onkeydown = e => { if (e.key === "Enter" && (e.isComposing || e.keyCode === 229)) e.preventDefault(); };
+$("answer").oninput = hot;
+$("next").onclick = step;
+$("give").onclick = () => { if (run.solved) return; const { q } = question(run.id); solve(run.first === "wrong" ? "wrong" : "shown", `<p>${model(q).slice(3, -4)}</p><p>You'll get it once more at the end.</p>`, run.first === "wrong"); };
+$("show").onclick = () => { const o = $("dl").hidden; $("dl").hidden = !o; run.words = 1; $("show").textContent = o ? "Hide words" : "Show words"; $("show").setAttribute("aria-expanded", o); };
+$("peek").onclick = () => { const o = $("r-rule").hidden; $("r-rule").hidden = !o; if (!run.solved) run.hint = 1; $("peek").textContent = o ? "Hide the rule" : "Show the rule"; $("peek").setAttribute("aria-expanded", o); };
+$("opts").onclick = e => {
+  const b = e.target.closest("[data-opt]"); if (!b || run.solved) return; const { q } = question(run.id), ok = b.dataset.opt === "0";
+  $("opts").querySelector('[data-opt="0"]').classList.add("yes"); if (!ok) b.classList.add("no");
+  solve(ok ? "pick" : "mispick", `<p class="${ok ? "good" : "bad"}">${ok ? "Right." : "Not quite."}</p><p>${esc(q.why)}</p>`, !ok);
+};
+$("list").onclick = e => { const b = e.target.closest("[data-lesson]"); if (b) intro(lesson(b.dataset.lesson)); };
+$("mix").onclick = () => start({ mode: "review", queue: P.reviewQueue(data.lessons, evs(), Date.now(), true) });
+for (const b of document.querySelectorAll("[data-home]")) b.onclick = () => { run = null; cur = null; home(); show("home"); sync(); };
+addEventListener("visibilitychange", () => { if (!document.hidden) sync(); });
+
+async function boot(kept) {
+  try { data = await (await fetch("lessons.json")).json(); } catch { $("today").textContent = "The lessons didn't load"; $("todaysub").textContent = "Reload the page to try again."; $("go").hidden = true; return; }
+  try { sessions = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  home();
+  if (kept?.run && kept.view === "quiz") { cur = sessions[kept.sid] || null; run = kept.run; if (run.solved) run.i++; if (run.i < run.queue.length) { show("quiz"); ask(run.solved ? "" : kept.draft); } else finish(); }
+  hot(); document.body.dataset.ready = 1;
+  try { db = await window.claude?.use?.("db") || null; await sync(); } catch { /* works on this device alone */ }
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+}</script></body></html>

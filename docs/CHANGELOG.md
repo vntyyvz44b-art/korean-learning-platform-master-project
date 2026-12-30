@@ -40,3 +40,9 @@
 - New cause "missing word". 인분 accepted as a counter for food portions (listed in the learner's dictionary).
 - `shows:` lets one answer count against another pattern: a wrong counter stops numbers being called *likely*.
 - Scattered gaps are no longer summed up as "Start with" one unit.
+
+## 2026-12-30: pattern practice page
+- `practice/`: seven short written lessons with reviews on later days, for phone and tablet. Content in `content/practice/patterns.yaml`: 28 attested examples, 15 choices, 90 typed questions, 28 of them kept unseen for reviews.
+- `check_units.py` covers it: 287 sample answers judged as expected, examples quoted word for word, word forms supported, no answer shared with placement.
+- `tools/test_practice.mjs`: 457 checks, 0 problems. `tools/test_practice_page.cjs`: every lesson completed in a browser, resuming on a second device, next-day review. Shared storage is simulated there; the real one was checked separately with one record.
+- The evidence rule now also supports -(으)세요, past and regular 하다 forms by their parts.

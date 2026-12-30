@@ -135,6 +135,9 @@ def supported(w):
     if words[w] >= MIN_HITS or (w[-1] == "요" and starts[w[:-1]] >= MIN_HITS): return True   # 더워요 by 더워-
     if w.endswith("으러") and starts[w[:-1]] >= MIN_HITS: return True                          # 읽으러 by 읽으-
     if (m := re.fullmatch(r"(.+?)(해요|했어요)", w)) and m[1] in levels and starts[m[1] + "했"] + starts[m[1] + "하"] >= MIN_HITS: return True
+    if (m := re.fullmatch(r"(.+?)(으|)세요", w)) and (starts[m[1] + (m[2] or "시")] >= MIN_HITS or not m[2] and not final(m[1]) and starts[m[1]] >= MIN_HITS and (m[1] + "다" in levels or m[1].removesuffix("하") in levels)): return True   # 씻으세요 by 씻으-, 만드세요 by 만드시-
+    if (m := re.fullmatch(r"(.+?[았었였했갔왔])어요", w)) and starts[m[1]] >= MIN_HITS: return True          # 길었어요 by 길었-
+    if (m := re.fullmatch(r"(.+?)(하기|한|해야)", w)) and m[1] in levels and starts[m[1] + "하"] >= MIN_HITS: return True   # regular 하다 verbs
     m = re.fullmatch(r"(.+?)(이에요|예요|하고|보다)", w)
     return bool(m and m[1] in levels and (m[2] in ("하고", "보다") or final(m[1]) == (m[2] == "이에요")))
 
@@ -192,6 +195,52 @@ for i, examples in bank["never_wrong"].items():
         if judge(by_id[i], a, bank["macros"]) == "wrong": problems.append(f"placement {i}: natural answer judged wrong: {a}")
 for c in need | set(per):
     if per[c] != 2 or c not in need: problems.append(f"placement: {c} has {per[c]} questions, needs 2 in sitting 2")
+
+# Short practice: same rules as placement, plus hints, "other" answers and sentences kept unseen for reviews
+practice_bank = yaml.safe_load((ROOT / "content/practice/patterns.yaml").read_text("utf-8"))
+hints = practice_bank["hints"] | practice_bank["more_hints"]
+gloss = dict(p.split("=") for p in practice_bank["glossary"].split("|"))
+macros, used_hints, answers = practice_bank["macros"], set(), {norm(q["answer"]): q["id"] for q in bank["questions"] if q.get("type") != "fill"}
+practice = collections.Counter()
+for h, x in hints.items():
+    if x["cause"] not in CAUSES: problems.append(f"practice hint {h}: unknown cause")
+def judge_practice(q, a):
+    k = judge(q, a, macros)
+    if k in ("right", "near"): return k
+    return "other" if "other" in q and judge({"right": q["other"], "wrong": {}}, a, macros) == "right" else k
+for L in practice_bank["lessons"]:
+    for i, x in enumerate(L["examples"], 1): check_line(f"practice {L['id']} example {i}", x | {"status": "attested"}, {"데"})
+    for c in L["choose"]:
+        practice["choose"] += 1
+        if len(set(c["options"])) != len(c["options"]): problems.append(f"{c['id']}: repeated option")
+        if c["id"] in seen_ids: problems.append(f"{c['id']}: repeated id")
+        seen_ids.add(c["id"])
+    for stage in ("forms", "make", "later"):
+        for q in L[stage]:
+            where = f"practice {q['id']}"; practice[stage] += 1
+            if q["id"] in seen_ids or not q["id"].startswith(L["id"]): problems.append(f"{where}: bad or repeated id")
+            seen_ids.add(q["id"])
+            used_hints |= set(q["wrong"].values())
+            for h in set(q["wrong"].values()) - set(hints): problems.append(f"{where}: no hint {h}")
+            for w in set(q.get("words", [])) - set(gloss): problems.append(f"{where}: no meaning for {w}")
+            t = {"right": [q["answer"]] + q["tests"].get("right", []), **{k: q["tests"].get(k, []) for k in ("near", "other", "wrong")}}
+            if not t["wrong"]: problems.append(f"{where}: no wrong test answer")
+            for kind, xs in t.items():
+                for a in xs:
+                    practice["answers tested"] += 1
+                    if (got := judge_practice(q, a)) != kind: problems.append(f"{where}: '{a}' judged {got}, expected {kind}")
+                    if kind != "wrong" and q.get("type") != "fill":
+                        for p in q["wrong"]:
+                            if re.search(p, norm(a)): problems.append(f"{where}: mistake pattern {p!r} also fits {a}")
+            if q.get("type") == "fill": continue
+            if stage != "forms":
+                if norm(q["answer"]) in answers: problems.append(f"{where}: answer already used in {answers[norm(q['answer'])]}")
+                answers[norm(q["answer"])] = q["id"]
+                check_line(where, {"ko": q["answer"], "status": "composed", "frames": ["."]}, {"냉면", "한국어", "열두"}, 2); stats["composed"] -= 1
+            for w in q["answer"].split():
+                if not supported(w.strip(".,!?")) and not (w.rstrip(".?") in ("돼요",)): problems.append(f"{where}: no support for '{w}'")
+for h in set(hints) - used_hints: problems.append(f"practice: hint {h} is never used")
+print("practice:", dict(practice))
 
 print(dict(+stats))
 print("placement questions:", len(bank["questions"]), "answers tested:", dict(tested))

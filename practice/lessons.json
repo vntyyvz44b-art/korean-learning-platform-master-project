@@ -1,0 +1,2448 @@
+{
+ "macros": {
+  "me": "(저는|전|저도|나는|난|제가|내가)?",
+  "se": "(세요|셔요|십시오)",
+  "must": "야(돼요|되어요|해요|됩니다|합니다)",
+  "must_bad": "야(되요|돼여|되여|해여)",
+  "and": "(하고|이랑|랑|과|와)?"
+ },
+ "hints": {
+  "eu_missing": "The verb ends in a consonant, so it needs 으 in between.",
+  "eu_extra": "The verb ends in a vowel, so it doesn't need 으.",
+  "stem": "Start from the part before 다, not the 아/어 form.",
+  "l_drop": "A final ㄹ disappears here, and there is no 으.",
+  "l_keep": "With a final ㄹ, just add 러.",
+  "d_change": "The ㄷ in 듣다 changes to ㄹ before a vowel.",
+  "b_change": "The ㅂ changes to 우 before a vowel.",
+  "honorific_eat": "Eating and drinking have a polite word of their own: 드세요.",
+  "statement": "That says what happens. Here you are asking someone to do it.",
+  "aeo": "Take the everyday polite form, such as 가요 or 먹어요, and swap 요 for 야 돼요.",
+  "no_must": "That doesn't say you have to. You need -아/어야 돼요.",
+  "purpose": "To say what you're going there for, use -(으)러.",
+  "place_go": "The place you're heading to takes 에.",
+  "place_do": "에서 is for where something happens. You're heading there, so use 에.",
+  "object": "Check the particle on the thing the action is done to: 을 or 를.",
+  "no_past": "No past tense before 기 전에. Only the end of the sentence shows the time.",
+  "before_gi": "Before is the part before 다, then -기 전에.",
+  "after_n": "After is -(으)ㄴ 후에: ㄴ after a vowel, 은 after a consonant.",
+  "swapped": "Check which action comes first.",
+  "than_side": "보다 goes on the thing you're comparing against, the 'than' side.",
+  "than_before": "보다 comes after its noun, joined to it.",
+  "reason_command": "-아/어서 doesn't go before a request or suggestion. Use -(으)니까.",
+  "reason_sorry": "With sorry and thank you, the reason takes -아/어서.",
+  "seo_past": "-아/어서 never takes the past ending. The end of the sentence shows the time.",
+  "short_number": "Before a counter, 하나, 둘, 셋, 넷 and 스물 get shorter: 한, 두, 세, 네, 스무.",
+  "number_set": "This counter takes the other set of numbers.",
+  "counter": "Check the counter. Different things have different ones.",
+  "hour_twice": "Each number needs its own 시.",
+  "number_order": "The thing comes first, then the number, then the counter.",
+  "place_rest": "Resting is something you do there, so the place takes 에서.",
+  "place_on": "For where you sit or write something, use 에.",
+  "l_ro": "After a final ㄹ, it's 로, without 으.",
+  "object_with": "'With', for a tool, is (으)로.",
+  "to_person": "You call *to* a person: 한테, 에게, or 께 for respect.",
+  "purpose_past": "No past tense before 러. The last verb shows the time.",
+  "need_past": "This already happened, so the last verb needs the past.",
+  "shall": "'Shall we' is -(으)ㄹ까요?: 먹을까요?",
+  "subject": "Check the particle on who or what it's about: 이 or 가.",
+  "conjugation_particle": "Check which form fits: 이 and 은 follow a consonant, 가 and 는 follow a vowel.",
+  "than_needed": "The gap is on the 'than' side.",
+  "eu_adj": "The ㅡ in 크다 drops: 커요.",
+  "aeo_adj": "Check the 아/어 ending.",
+  "opposite": "That's the opposite: 작다 is small, 크다 is big or tall.",
+  "small_few": "적다 is 'few'. For size, use 작다.",
+  "reason_form": "That's the -아/어서 form. This time, make -(으)니까.",
+  "could_not": "안 is 'didn't'. For 'couldn't', use 못.",
+  "time_e": "A clock time takes 에."
+ },
+ "lessons": [
+  {
+   "id": "g13",
+   "title": "-(으)세요",
+   "job": "Ask someone politely to do something",
+   "form_ask": "Make the polite request",
+   "rule": [
+    [
+     "Ends in a vowel",
+     "기다리다 → 기다리세요"
+    ],
+    [
+     "Ends in a consonant",
+     "앉다 → 앉으세요"
+    ],
+    [
+     "Ends in ㄹ: it drops",
+     "만들다 → 만드세요"
+    ],
+    [
+     "Eat, drink",
+     "드세요"
+    ]
+   ],
+   "watch": "It's about the other person, so never use it about yourself. When you want a favour, use -아/어 주세요: 도와주세요.",
+   "choose": [
+    {
+     "id": "g13-c1",
+     "ask": "Someone asks 어디 가세요? What do you answer?",
+     "options": [
+      "집에 가요.",
+      "집에 가세요."
+     ],
+     "why": "세요 is about the other person. About yourself, use 가요."
+    },
+    {
+     "id": "g13-c2",
+     "ask": "You'd like a stranger to take your photo.",
+     "options": [
+      "사진 좀 찍어 주세요.",
+      "사진 좀 찍으세요."
+     ],
+     "why": "It's a favour for you, so 주세요."
+    }
+   ],
+   "examples": [
+    {
+     "ko": "저쪽으로 가세요.",
+     "en": "Go that way, please."
+    },
+    {
+     "ko": "이쪽으로 와서 앉으세요.",
+     "en": "Come over here and sit down."
+    },
+    {
+     "ko": "맛있게 드세요.",
+     "en": "Enjoy your meal."
+    },
+    {
+     "ko": "사진 좀 찍어 주세요.",
+     "en": "Could you take a photo for me?"
+    }
+   ],
+   "forms": [
+    {
+     "id": "g13-f1",
+     "base": "입다",
+     "en": "to wear, put on",
+     "answer": "입으세요",
+     "right": "입으{se}",
+     "near": "입으새요",
+     "wrong": {
+      "입세|입새": "eu_missing",
+      "입어세|입어새": "stem"
+     },
+     "words": []
+    },
+    {
+     "id": "g13-f2",
+     "base": "쉬다",
+     "en": "to rest",
+     "answer": "쉬세요",
+     "right": "쉬{se}",
+     "near": "쉬새요",
+     "wrong": {
+      "쉬으": "eu_extra",
+      "쉬어세": "stem"
+     },
+     "words": []
+    },
+    {
+     "id": "g13-f3",
+     "base": "만들다",
+     "en": "to make",
+     "answer": "만드세요",
+     "right": "만드{se}",
+     "near": "만드새요",
+     "wrong": {
+      "만들으|만들세|만들어세": "l_drop"
+     },
+     "words": []
+    },
+    {
+     "id": "g13-f4",
+     "base": "먹다",
+     "en": "to eat",
+     "answer": "드세요",
+     "right": "(드|드시|잡수|잡수시){se}",
+     "near": "드새요",
+     "other": "먹으세요",
+     "other_note": "People will understand 먹으세요, but the respectful word is 드세요.",
+     "wrong": {
+      "먹어세|먹세": "honorific_eat"
+     },
+     "words": []
+    }
+   ],
+   "make": [
+    {
+     "id": "g13-m1",
+     "ask": "Ask a customer politely: 'Please wait a moment.'",
+     "answer": "잠시만 기다리세요.",
+     "right": "(여기서|여기에서)?(잠시만|잠깐만|잠시|잠깐|조금만)(여기서|여기에서)?(기다리{se}|기다려주(세요|십시오|시겠어요))",
+     "near": "(잠시만|잠깐만)기다리새요",
+     "wrong": {
+      "기다리으": "eu_extra",
+      "기다려(세요|새요)": "stem",
+      "기다려요|기다립니다": "statement"
+     },
+     "words": [
+      [
+       "잠시만",
+       "just a moment"
+      ],
+      [
+       "기다리다",
+       "to wait"
+      ]
+     ]
+    },
+    {
+     "id": "g13-m2",
+     "ask": "It's cold out. Tell an older neighbour: 'Dress warmly.'",
+     "answer": "따뜻하게 입으세요.",
+     "right": "(옷(을)?)?(꼭)?따뜻하게(옷(을)?)?입으{se}",
+     "near": "(옷(을)?)?따뜻하게(옷(을)?)?입으새요",
+     "other": "(옷(을)?)?따뜻하게(옷(을)?)?입고(가|나가)세요",
+     "wrong": {
+      "입세|입새": "eu_missing",
+      "입어(세|새)": "stem",
+      "입어요": "statement"
+     },
+     "words": [
+      [
+       "따뜻하게",
+       "warmly"
+      ],
+      [
+       "입다",
+       "to wear, put on"
+      ]
+     ]
+    },
+    {
+     "id": "g13-m3",
+     "ask": "A visitor asks where the toilet is. Point and say 'Go that way, please.'",
+     "answer": "저쪽으로 가세요.",
+     "right": "(저쪽|이쪽|그쪽)으로(쭉)?가{se}",
+     "near": "저쪽(으로)?가새요|저쪽가세요",
+     "wrong": {
+      "가으": "eu_extra",
+      "저쪽로": "eu_missing",
+      "가요$|갑니다": "statement"
+     },
+     "words": [
+      [
+       "저쪽",
+       "that way, over there"
+      ],
+      [
+       "가다",
+       "to go"
+      ]
+     ]
+    },
+    {
+     "id": "g13-m4",
+     "ask": "You've cooked for a guest. 'Please eat a lot.'",
+     "answer": "많이 드세요.",
+     "right": "(맛있게)?많이(좀)?(드|드시|잡수|잡수시){se}",
+     "near": "많이드새요|만이드세요",
+     "other": "많이먹으세요",
+     "other_note": "People will understand 먹으세요, but the respectful word is 드세요.",
+     "wrong": {
+      "먹어|먹세": "honorific_eat"
+     },
+     "words": [
+      [
+       "많이",
+       "a lot"
+      ],
+      [
+       "먹다",
+       "to eat"
+      ]
+     ]
+    },
+    {
+     "id": "g13-m5",
+     "ask": "A friend's mother looks tired. 'Please rest at home today.'",
+     "answer": "오늘은 집에서 쉬세요.",
+     "right": "(오늘(은)?집에서|집에서오늘(은)?)(좀|푹)?쉬{se}",
+     "near": "오늘(은)?집에서쉬새요",
+     "wrong": {
+      "집에(좀|푹)?쉬": "place_rest",
+      "쉬으": "eu_extra",
+      "쉬어(세|새)": "stem",
+      "쉬어요": "statement"
+     },
+     "words": [
+      [
+       "오늘",
+       "today"
+      ],
+      [
+       "집",
+       "home, house"
+      ],
+      [
+       "쉬다",
+       "to rest"
+      ]
+     ]
+    }
+   ],
+   "later": [
+    {
+     "id": "g13-l1",
+     "ask": "Someone is at your door. 'Please come in.'",
+     "answer": "들어오세요.",
+     "right": "(네)?(어서|안으로|이쪽으로)*들어오{se}",
+     "near": "(어서)?들어오새요",
+     "wrong": {
+      "들어와(세|새)": "stem",
+      "들어오으": "eu_extra",
+      "들어와요": "statement"
+     },
+     "words": [
+      [
+       "들어오다",
+       "to come in"
+      ]
+     ]
+    },
+    {
+     "id": "g13-l2",
+     "ask": "In class, tell everyone: 'Listen carefully.'",
+     "answer": "잘 들으세요.",
+     "right": "(여러분)?(모두)?잘들으{se}",
+     "near": "잘들으새요",
+     "other": "(여러분)?잘들어(주세요|보세요)",
+     "wrong": {
+      "듣": "d_change",
+      "들세|들어(세|새)": "d_change",
+      "들어요": "statement"
+     },
+     "words": [
+      [
+       "잘",
+       "well"
+      ],
+      [
+       "듣다",
+       "to listen"
+      ]
+     ]
+    },
+    {
+     "id": "g13-l3",
+     "ask": "Hand someone a form. 'Please write with a pencil.'",
+     "answer": "연필로 쓰세요.",
+     "right": "(여기에|이것은)?연필로(여기에)?(쓰{se}|써주(세요|십시오))",
+     "near": "연필로쓰새요",
+     "wrong": {
+      "연필으로": "l_ro",
+      "연필(을|를|에)쓰": "object_with",
+      "쓰으": "eu_extra",
+      "써세": "stem",
+      "써요": "statement"
+     },
+     "words": [
+      [
+       "연필",
+       "pencil"
+      ],
+      [
+       "쓰다",
+       "to write"
+      ]
+     ]
+    },
+    {
+     "id": "g13-l4",
+     "ask": "Offer an older person a chair. 'Please sit on this chair.'",
+     "answer": "이 의자에 앉으세요.",
+     "right": "(여기)?이의자(에|로)?(좀)?앉으{se}",
+     "near": "이의자에앉으새요",
+     "wrong": {
+      "앉세|앉새": "eu_missing",
+      "앉아(세|새)": "stem",
+      "의자에서|의자를": "place_on",
+      "앉아요": "statement"
+     },
+     "words": [
+      [
+       "의자",
+       "chair"
+      ],
+      [
+       "앉다",
+       "to sit"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g34",
+   "title": "-아/어야 돼요",
+   "job": "Say you have to do something",
+   "form_ask": "Say you have to",
+   "rule": [
+    [
+     "Start from the 요 form",
+     "가요, 먹어요, 해요"
+    ],
+    [
+     "Swap 요 for 야 돼요",
+     "가야 돼요, 먹어야 돼요, 해야 돼요"
+    ]
+   ],
+   "watch": "-야 해요 means the same thing, and you'll meet both. Write 돼요, not 되요.",
+   "choose": [
+    {
+     "id": "g34-c1",
+     "ask": "Which one means 'I have to buy water'?",
+     "options": [
+      "물을 사야 돼요.",
+      "물을 사고 싶어요.",
+      "물을 살 수 있어요."
+     ],
+     "why": "-고 싶어요 is want to, and -(으)ㄹ 수 있어요 is can."
+    },
+    {
+     "id": "g34-c2",
+     "ask": "Which spelling is right?",
+     "options": [
+      "지금 가야 돼요.",
+      "지금 가야 되요."
+     ],
+     "why": "돼 is short for 되어, so with 요 it's 돼요."
+    }
+   ],
+   "examples": [
+    {
+     "ko": "지금 빨리 나가야 해요.",
+     "en": "I have to leave quickly now."
+    },
+    {
+     "ko": "왼쪽 길로 가야 해요.",
+     "en": "You have to take the road on the left."
+    },
+    {
+     "ko": "늦어서 지금 빨리 나가 봐야 돼요.",
+     "en": "I'm late, so I have to head out quickly now."
+    },
+    {
+     "ko": "학교에 빨리 가야 해요.",
+     "en": "I have to get to school quickly."
+    }
+   ],
+   "forms": [
+    {
+     "id": "g34-f1",
+     "base": "사다",
+     "en": "to buy",
+     "answer": "사야 돼요",
+     "right": "사{must}",
+     "near": "사{must_bad}",
+     "wrong": {
+      "사아야|사어야|사하": "aeo",
+      "사야$|사돼|사고": "no_must"
+     },
+     "words": []
+    },
+    {
+     "id": "g34-f2",
+     "base": "읽다",
+     "en": "to read",
+     "answer": "읽어야 돼요",
+     "right": "읽어{must}",
+     "near": "읽어{must_bad}",
+     "wrong": {
+      "읽아야|읽야|읽으야": "aeo",
+      "읽어돼": "aeo"
+     },
+     "words": []
+    },
+    {
+     "id": "g34-f3",
+     "base": "쓰다",
+     "en": "to write",
+     "answer": "써야 돼요",
+     "right": "써{must}",
+     "near": "써{must_bad}",
+     "wrong": {
+      "쓰야|쓰어야|쓰아야": "aeo"
+     },
+     "words": []
+    },
+    {
+     "id": "g34-f4",
+     "base": "일하다",
+     "en": "to work",
+     "answer": "일해야 돼요",
+     "right": "일(을)?해{must}",
+     "near": "일해{must_bad}",
+     "wrong": {
+      "일하야|일하아야|일하어야": "aeo"
+     },
+     "words": []
+    }
+   ],
+   "make": [
+    {
+     "id": "g34-m1",
+     "ask": "You're going to the shop. 'I have to buy milk.'",
+     "answer": "우유를 사야 돼요.",
+     "right": "{me}(오늘)?우유(를|도)?(좀)?사{must}",
+     "near": "{me}우유(를)?사{must_bad}",
+     "wrong": {
+      "우유을|우유(가|에)": "object",
+      "사아야|사어야": "aeo",
+      "사고싶|사요|살거": "no_must"
+     },
+     "words": [
+      [
+       "우유",
+       "milk"
+      ],
+      [
+       "사다",
+       "to buy"
+      ]
+     ]
+    },
+    {
+     "id": "g34-m2",
+     "ask": "A friend invites you out. 'I have to work today.'",
+     "answer": "오늘 일해야 돼요.",
+     "right": "(미안해요|죄송해요)?({me}오늘(은|도)?|오늘(은)?{me})일(을)?해{must}",
+     "near": "{me}오늘(은)?일(을)?해{must_bad}",
+     "wrong": {
+      "일하야|일하아야": "aeo",
+      "일해요|일할거|일하고": "no_must"
+     },
+     "words": [
+      [
+       "오늘",
+       "today"
+      ],
+      [
+       "일하다",
+       "to work"
+      ]
+     ]
+    },
+    {
+     "id": "g34-m3",
+     "ask": "'I have to get up early tomorrow.'",
+     "answer": "내일 일찍 일어나야 돼요.",
+     "right": "({me}내일(은)?|내일(은)?{me})(아침)?(에)?일찍일어나{must}",
+     "near": "{me}내일(은)?(아침에)?일찍일어나{must_bad}",
+     "wrong": {
+      "일어나아야|일어나어야": "aeo",
+      "일어나요|일어날거|일어나고": "no_must"
+     },
+     "words": [
+      [
+       "내일",
+       "tomorrow"
+      ],
+      [
+       "일찍",
+       "early"
+      ],
+      [
+       "일어나다",
+       "to get up"
+      ]
+     ]
+    },
+    {
+     "id": "g34-m4",
+     "ask": "The bus isn't here yet. 'We have to wait.'",
+     "answer": "기다려야 돼요.",
+     "right": "(우리(는|가)?)?{me}(버스를)?(좀|조금|더|좀더|조금더)?기다려{must}",
+     "near": "(우리(는)?)?기다려{must_bad}",
+     "wrong": {
+      "기다리야|기다리아야": "aeo",
+      "기다려요|기다리고": "no_must"
+     },
+     "words": [
+      [
+       "기다리다",
+       "to wait"
+      ]
+     ]
+    },
+    {
+     "id": "g34-m5",
+     "ask": "Ask at a desk: 'Do I have to write my name here?'",
+     "answer": "여기에 이름을 써야 돼요?",
+     "right": "{me}(여기(에|에다)?(제)?이름(을)?|(제)?이름(을)?여기(에)?)써(야(돼요|해요|하나요|되나요|됩니까|합니까))",
+     "near": "여기(에)?(제)?이름(을)?써{must_bad}",
+     "wrong": {
+      "여기에서|여기서": "place_on",
+      "쓰야|쓰어야": "aeo",
+      "써요|쓰세요|쓸까요": "no_must"
+     },
+     "words": [
+      [
+       "여기",
+       "here"
+      ],
+      [
+       "이름",
+       "name"
+      ],
+      [
+       "쓰다",
+       "to write"
+      ]
+     ]
+    }
+   ],
+   "later": [
+    {
+     "id": "g34-l1",
+     "ask": "You have a cold. 'I have to take medicine.'",
+     "answer": "약을 먹어야 돼요.",
+     "right": "{me}(감기)?약(을)?(꼭)?먹어{must}",
+     "near": "{me}약(을)?먹어{must_bad}",
+     "wrong": {
+      "약(를|이|에)먹": "object",
+      "먹야|먹아야|먹으야": "aeo",
+      "먹어요|먹고": "no_must"
+     },
+     "words": [
+      [
+       "약",
+       "medicine"
+      ],
+      [
+       "먹다",
+       "to eat"
+      ]
+     ]
+    },
+    {
+     "id": "g34-l2",
+     "ask": "'I have to call my mum.'",
+     "answer": "엄마한테 전화해야 돼요.",
+     "right": "{me}(지금)?(우리)?(엄마|어머니)(한테|에게|께)(지금)?전화(를)?해{must}",
+     "near": "{me}(엄마|어머니)(한테|에게|께)전화(를)?해{must_bad}",
+     "wrong": {
+      "(엄마|어머니)(를|에서|에)?전화": "to_person",
+      "전화하야": "aeo",
+      "전화해요|전화할거": "no_must"
+     },
+     "words": [
+      [
+       "엄마",
+       "mum"
+      ],
+      [
+       "전화하다",
+       "to phone"
+      ]
+     ]
+    },
+    {
+     "id": "g34-l3",
+     "ask": "'I have to go to the hospital tomorrow.'",
+     "answer": "내일 병원에 가야 돼요.",
+     "right": "({me}내일(은)?|내일(은)?{me})(꼭)?병원(에)?(꼭)?(가|가봐){must}",
+     "near": "{me}내일(은)?병원에가{must_bad}",
+     "wrong": {
+      "병원에서|병원을": "place_go",
+      "가아야": "aeo",
+      "가요|갈거|가고": "no_must"
+     },
+     "words": [
+      [
+       "내일",
+       "tomorrow"
+      ],
+      [
+       "병원",
+       "hospital, clinic"
+      ],
+      [
+       "가다",
+       "to go"
+      ]
+     ]
+    },
+    {
+     "id": "g34-l4",
+     "ask": "Before an exam: 'I have to read this book.'",
+     "answer": "이 책을 읽어야 돼요.",
+     "right": "{me}이책(을)?(꼭|다)*읽어{must}",
+     "near": "{me}이책(을)?읽어{must_bad}",
+     "wrong": {
+      "책(를|이|에)읽": "object",
+      "읽야|읽아야": "aeo",
+      "읽어요|읽고": "no_must"
+     },
+     "words": [
+      [
+       "책",
+       "book"
+      ],
+      [
+       "읽다",
+       "to read"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g32",
+   "title": "-(으)러",
+   "job": "Say what you're going somewhere to do",
+   "form_ask": "Make the -(으)러 form",
+   "rule": [
+    [
+     "Ends in a vowel",
+     "보다 → 보러"
+    ],
+    [
+     "Ends in a consonant",
+     "먹다 → 먹으러"
+    ],
+    [
+     "Ends in ㄹ",
+     "놀다 → 놀러"
+    ],
+    [
+     "Then a moving verb",
+     "가요, 와요, 갈까요?"
+    ]
+   ],
+   "watch": "It only works with verbs like go and come. The place takes 에, because you're heading there: 식당에 가요.",
+   "choose": [
+    {
+     "id": "g32-c1",
+     "ask": "친구를 만나러 가요. Why is this person going?",
+     "options": [
+      "To meet a friend",
+      "Because a friend told them to",
+      "After meeting a friend"
+     ],
+     "why": "만나러 gives the purpose of the trip."
+    },
+    {
+     "id": "g32-c2",
+     "ask": "'I'm going to the park to exercise.'",
+     "options": [
+      "운동하러 공원에 가요.",
+      "운동하러 공원에서 가요."
+     ],
+     "why": "You're heading to the park, so 에."
+    }
+   ],
+   "examples": [
+    {
+     "ko": "바지를 사러 왔는데요.",
+     "en": "I'm here to buy trousers."
+    },
+    {
+     "ko": "우리 시장에 맛있는 음식을 먹으러 가요.",
+     "en": "Let's go to the market to eat something good."
+    },
+    {
+     "ko": "다음 주에 영화 보러 갈래요?",
+     "en": "Want to go and see a film next week?"
+    },
+    {
+     "ko": "내일 찾으러 오세요.",
+     "en": "Come and pick it up tomorrow."
+    }
+   ],
+   "forms": [
+    {
+     "id": "g32-f1",
+     "base": "만나다",
+     "en": "to meet",
+     "answer": "만나러",
+     "right": "만나러",
+     "near": "만나로",
+     "wrong": {
+      "만나으": "eu_extra",
+      "만날러": "eu_extra"
+     },
+     "words": []
+    },
+    {
+     "id": "g32-f2",
+     "base": "찾다",
+     "en": "to look for, pick up",
+     "answer": "찾으러",
+     "right": "찾으러",
+     "near": "찾으로",
+     "wrong": {
+      "찾러": "eu_missing",
+      "찾아러|찾어러": "stem"
+     },
+     "words": []
+    },
+    {
+     "id": "g32-f3",
+     "base": "놀다",
+     "en": "to hang out, have fun",
+     "answer": "놀러",
+     "right": "놀러",
+     "near": "놀로",
+     "wrong": {
+      "놀으러|놀아러|노러": "l_keep"
+     },
+     "words": []
+    },
+    {
+     "id": "g32-f4",
+     "base": "앉다",
+     "en": "to sit",
+     "answer": "앉으러",
+     "right": "앉으러",
+     "near": "앉으로",
+     "wrong": {
+      "앉러": "eu_missing",
+      "앉아러": "stem"
+     },
+     "words": []
+    }
+   ],
+   "make": [
+    {
+     "id": "g32-m1",
+     "ask": "Someone asks where you're off to. 'I'm going to see a film.'",
+     "answer": "영화를 보러 가요.",
+     "right": "{me}(지금)?(친구(하고|랑|와))?영화(를)?보러(극장에|영화관에)?(가요|갑니다|가고있어요|갈거예요)",
+     "near": "{me}영화(를)?보로가요",
+     "other": "{me}영화(를)?볼거예요",
+     "wrong": {
+      "영화을": "object",
+      "보으러|볼러": "eu_extra",
+      "봐러": "stem",
+      "보고가|봐서가|보기": "purpose"
+     },
+     "words": [
+      [
+       "영화",
+       "film"
+      ],
+      [
+       "보다",
+       "to watch, see"
+      ]
+     ]
+    },
+    {
+     "id": "g32-m2",
+     "ask": "You're at the airport. 'I came to meet a friend.'",
+     "answer": "친구를 만나러 왔어요.",
+     "right": "{me}(여기(에)?|공항에)?(제)?친구(를)?만나러(여기(에)?|공항에)?왔(어요|습니다|는데요)",
+     "near": "{me}친구(를)?만나로왔어요",
+     "wrong": {
+      "친구을|친구(가|에|한테)만": "object",
+      "만나으": "eu_extra",
+      "만나고왔|만나서왔": "purpose",
+      "만났": "purpose_past"
+     },
+     "words": [
+      [
+       "친구",
+       "friend"
+      ],
+      [
+       "만나다",
+       "to meet"
+      ],
+      [
+       "오다",
+       "to come"
+      ]
+     ]
+    },
+    {
+     "id": "g32-m3",
+     "ask": "'I'm going to a restaurant to eat lunch.'",
+     "answer": "점심을 먹으러 식당에 가요.",
+     "right": "{me}(지금)?(점심(을)?먹으러식당(에|으로)|식당(에|으로)점심(을)?먹으러)(가요|갑니다|가고있어요|갈거예요)",
+     "near": "{me}점심(을)?먹으로식당에가요",
+     "wrong": {
+      "식당에서": "place_do",
+      "먹러": "eu_missing",
+      "먹어러": "stem",
+      "점심(를|에|이)먹": "object",
+      "먹고(식당|가)|먹어서": "purpose"
+     },
+     "words": [
+      [
+       "점심",
+       "lunch"
+      ],
+      [
+       "식당",
+       "restaurant"
+      ],
+      [
+       "먹다",
+       "to eat"
+      ]
+     ]
+    },
+    {
+     "id": "g32-m4",
+     "ask": "Suggest it: 'Shall we go and drink coffee?'",
+     "answer": "커피를 마시러 갈까요?",
+     "right": "(우리)?(같이)?(우리)?커피(를|나)?(한잔)?(같이)?마시러(같이)?(갈까요|갈래요|가요|가실래요|가시겠어요)",
+     "near": "커피(를)?마시로갈까요",
+     "other": "(우리)?(같이)?커피(를)?(한잔)?마실(까요|래요)",
+     "wrong": {
+      "커피을": "object",
+      "마시으|마실러": "eu_extra",
+      "마셔러": "stem",
+      "마시고갈": "purpose"
+     },
+     "words": [
+      [
+       "커피",
+       "coffee"
+      ],
+      [
+       "마시다",
+       "to drink"
+      ]
+     ]
+    },
+    {
+     "id": "g32-m5",
+     "ask": "Invite someone: 'Come over to our house.' Use 놀다.",
+     "answer": "우리 집에 놀러 오세요.",
+     "right": "(내일|다음에|언제든지|한번|꼭)*(우리집|저희집)(에|으로)?(한번|꼭)?놀러(한번|꼭)?(오세요|와요|오십시오|올래요|오실래요)",
+     "near": "(우리집|저희집)에놀로오세요",
+     "wrong": {
+      "놀으|노러|놀아": "l_keep",
+      "집에서": "place_do",
+      "놀고": "purpose"
+     },
+     "words": [
+      [
+       "우리",
+       "our, we"
+      ],
+      [
+       "집",
+       "home, house"
+      ],
+      [
+       "놀다",
+       "to hang out, have fun"
+      ],
+      [
+       "오다",
+       "to come"
+      ]
+     ]
+    }
+   ],
+   "later": [
+    {
+     "id": "g32-l1",
+     "ask": "'I'm going to the park to exercise.'",
+     "answer": "운동하러 공원에 가요.",
+     "right": "{me}(지금)?(운동(을)?하러공원(에|으로)|공원(에|으로)운동(을)?하러)(가요|갑니다|가고있어요|갈거예요)",
+     "near": "{me}운동하로공원에가요",
+     "wrong": {
+      "공원에서": "place_do",
+      "운동하으|운동할러": "eu_extra",
+      "운동해러": "stem",
+      "운동하고|운동해서": "purpose"
+     },
+     "words": [
+      [
+       "공원",
+       "park"
+      ],
+      [
+       "운동하다",
+       "to exercise"
+      ]
+     ]
+    },
+    {
+     "id": "g32-l2",
+     "ask": "'I went to the market to buy clothes.'",
+     "answer": "옷을 사러 시장에 갔어요.",
+     "right": "{me}(어제)?(옷(을)?사러시장(에|으로)|시장(에|으로)옷(을)?사러)(갔|갔었)(어요|습니다)",
+     "near": "{me}옷(을)?사로시장에갔어요",
+     "wrong": {
+      "시장에서": "place_do",
+      "옷(를|이|에)사": "object",
+      "사으|살러": "eu_extra",
+      "샀러": "purpose_past",
+      "사고|사서": "purpose",
+      "가요$": "need_past"
+     },
+     "words": [
+      [
+       "시장",
+       "market"
+      ],
+      [
+       "옷",
+       "clothes"
+      ],
+      [
+       "사다",
+       "to buy"
+      ]
+     ]
+    },
+    {
+     "id": "g32-l3",
+     "ask": "It's hot. 'Shall we go swimming?'",
+     "answer": "수영하러 갈까요?",
+     "right": "(우리)?(같이)?(우리)?(바다에|수영장에)?수영(을)?하러(바다에|수영장에)?(같이)?(갈까요|갈래요|가요|가실래요)",
+     "near": "수영하로갈까요",
+     "other": "(우리)?(같이)?수영할(까요|래요)",
+     "wrong": {
+      "수영하으|수영할러": "eu_extra",
+      "수영해러": "stem",
+      "수영하고갈": "purpose"
+     },
+     "words": [
+      [
+       "수영하다",
+       "to swim"
+      ]
+     ]
+    },
+    {
+     "id": "g32-l4",
+     "ask": "'I came to learn Korean.'",
+     "answer": "한국어를 배우러 왔어요.",
+     "right": "{me}(여기(에)?|한국에)?한국(어|말)(를|을)?배우러(여기(에)?|한국에)?왔(어요|습니다|는데요)",
+     "near": "{me}한국어(를)?배우로왔어요",
+     "wrong": {
+      "한국어을": "object",
+      "배우으|배울러": "eu_extra",
+      "배워러": "stem",
+      "배우고왔|배워서왔": "purpose",
+      "배웠": "purpose_past"
+     },
+     "words": [
+      [
+       "한국어",
+       "Korean language"
+      ],
+      [
+       "배우다",
+       "to learn"
+      ],
+      [
+       "오다",
+       "to come"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g37",
+   "title": "-기 전에, -(으)ㄴ 후에",
+   "job": "Say what happens before and after",
+   "form_ask": "Say it in Korean",
+   "rule": [
+    [
+     "Before: part before 다 + 기 전에",
+     "자다 → 자기 전에"
+    ],
+    [
+     "After, vowel + ㄴ 후에",
+     "보다 → 본 후에"
+    ],
+    [
+     "After, consonant + 은 후에",
+     "읽다 → 읽은 후에"
+    ],
+    [
+     "With a noun",
+     "수업 전에, 수업 후에"
+    ]
+   ],
+   "watch": "Before 기 전에 the verb never goes in the past, even when the story does: 자기 전에 책을 읽었어요. After can also be 다음에 or 뒤에.",
+   "choose": [
+    {
+     "id": "g37-c1",
+     "ask": "수업이 끝난 후에 전화하세요. When should you call?",
+     "options": [
+      "After class",
+      "Before class",
+      "During class"
+     ],
+     "why": "끝난 후에 is after it finishes."
+    },
+    {
+     "id": "g37-c2",
+     "ask": "'I ate before I went to school.'",
+     "options": [
+      "학교에 가기 전에 밥을 먹었어요.",
+      "학교에 갔기 전에 밥을 먹었어요."
+     ],
+     "why": "Only the last verb shows the past."
+    }
+   ],
+   "examples": [
+    {
+     "ko": "고향에 가기 전에 선물을 준비합시다.",
+     "en": "Let's get presents ready before we go to our home town."
+    },
+    {
+     "ko": "비가 오기 전에 행사를 마쳐야 해요.",
+     "en": "We have to finish the event before it rains."
+    },
+    {
+     "ko": "자기 전에 따뜻한 우유를 한 잔 마셔 보세요.",
+     "en": "Try drinking a cup of warm milk before you sleep."
+    },
+    {
+     "ko": "지수는 밥을 먹은 뒤에 양치를 했다.",
+     "en": "Jisu brushed their teeth after eating. (written style)"
+    }
+   ],
+   "forms": [
+    {
+     "id": "g37-f1",
+     "base": "자다",
+     "en": "before you sleep",
+     "answer": "자기 전에",
+     "right": "자기전에",
+     "near": "자기전애",
+     "wrong": {
+      "잤기|잤전": "no_past",
+      "자전에|잔전에|자는전에": "before_gi",
+      "후|다음": "swapped"
+     },
+     "words": []
+    },
+    {
+     "id": "g37-f2",
+     "base": "읽다",
+     "en": "before you read",
+     "answer": "읽기 전에",
+     "right": "읽기전에",
+     "near": "일기전에",
+     "wrong": {
+      "읽었기": "no_past",
+      "읽전에|읽은전에|읽는전에|읽으기": "before_gi",
+      "후|다음": "swapped"
+     },
+     "words": []
+    },
+    {
+     "id": "g37-f3",
+     "base": "보다",
+     "en": "after you watch",
+     "answer": "본 후에",
+     "right": "본(후에|다음에|뒤에|후|다음)",
+     "wrong": {
+      "보은|봤은|봤후|보후|보는후|보기": "after_n",
+      "전에": "swapped"
+     },
+     "words": []
+    },
+    {
+     "id": "g37-f4",
+     "base": "읽다",
+     "en": "after you read",
+     "answer": "읽은 후에",
+     "right": "읽은(후에|다음에|뒤에|후|다음)",
+     "wrong": {
+      "읽후|읽는후|읽었|읽기후|읽운": "after_n",
+      "전에": "swapped"
+     },
+     "words": []
+    }
+   ],
+   "make": [
+    {
+     "id": "g37-m1",
+     "ask": "Your evening habit: 'I read a book before I sleep.'",
+     "answer": "자기 전에 책을 읽어요.",
+     "right": "{me}(항상|보통|매일)?(자기전에{me}(항상|보통|매일)?책(을)?|책(을)?자기전에)읽(어요|습니다)",
+     "near": "{me}자기전애책(을)?읽어요",
+     "wrong": {
+      "잤기": "no_past",
+      "자전에|잔전에|자는전에": "before_gi",
+      "읽기전에": "swapped",
+      "책(를|이|에)읽": "object"
+     },
+     "words": [
+      [
+       "자다",
+       "to sleep"
+      ],
+      [
+       "책",
+       "book"
+      ],
+      [
+       "읽다",
+       "to read"
+      ]
+     ]
+    },
+    {
+     "id": "g37-m2",
+     "ask": "Ask a guest: 'Please call before you come.'",
+     "answer": "오기 전에 전화하세요.",
+     "right": "(우리집에|여기(에)?)?(오기|오시기)전에(저한테|저에게)?(꼭|먼저)?전화(를)?(좀)?(하세요|해주세요|주세요|하십시오)",
+     "near": "오기전에전화하새요",
+     "wrong": {
+      "왔기": "no_past",
+      "오전에|온전에|오는전에|와기": "before_gi",
+      "전화하기전에": "swapped",
+      "전화해요": "statement"
+     },
+     "words": [
+      [
+       "오다",
+       "to come"
+      ],
+      [
+       "전화하다",
+       "to phone"
+      ]
+     ]
+    },
+    {
+     "id": "g37-m3",
+     "ask": "This morning: 'I ate before I went to school.'",
+     "answer": "학교에 가기 전에 밥을 먹었어요.",
+     "right": "{me}(오늘)?(학교(에)?가기전에{me}(아침)?(밥|아침)(을)?|(아침)?(밥|아침)(을)?학교에가기전에)먹었(어요|습니다)",
+     "near": "{me}학교에가기전애밥을먹었어요",
+     "wrong": {
+      "갔기": "no_past",
+      "가전에|간전에|가는전에": "before_gi",
+      "학교에서가": "place_go",
+      "먹기전에": "swapped",
+      "먹어요|먹습니다": "need_past"
+     },
+     "words": [
+      [
+       "학교",
+       "school"
+      ],
+      [
+       "가다",
+       "to go"
+      ],
+      [
+       "밥",
+       "meal, rice"
+      ],
+      [
+       "먹다",
+       "to eat"
+      ]
+     ]
+    },
+    {
+     "id": "g37-m4",
+     "ask": "'I went home after I exercised.' Use a word for 'after'.",
+     "answer": "운동한 후에 집에 갔어요.",
+     "right": "{me}(어제)?운동(을)?한(후에|다음에|뒤에|후|다음){me}(집에|집으로)갔(어요|습니다)",
+     "other": "{me}(어제)?운동(을)?하고(나서)?집에갔(어요|습니다)",
+     "wrong": {
+      "운동하은|운동했|운동하후|운동하는후|운동하기후": "after_n",
+      "집에서": "place_go",
+      "전에": "swapped",
+      "가요$": "need_past"
+     },
+     "words": [
+      [
+       "운동하다",
+       "to exercise"
+      ],
+      [
+       "집",
+       "home, house"
+      ],
+      [
+       "가다",
+       "to go"
+      ]
+     ]
+    },
+    {
+     "id": "g37-m5",
+     "ask": "Suggest it: 'Shall we have dinner after we watch the film?'",
+     "answer": "영화를 본 후에 저녁을 먹을까요?",
+     "right": "(우리)?(같이)?영화(를)?본(후에|다음에|뒤에|후|다음)(같이|우리)*저녁(을)?(같이)?먹(을까요|을래요|어요)",
+     "other": "(우리)?(같이)?영화(를)?보고(나서)?(같이)?저녁(을)?먹(을까요|을래요)",
+     "wrong": {
+      "보은|봤|보후|보는후|보기후": "after_n",
+      "전에": "swapped",
+      "영화을|저녁를": "object",
+      "먹까요|먹을가요": "shall"
+     },
+     "words": [
+      [
+       "영화",
+       "film"
+      ],
+      [
+       "보다",
+       "to watch, see"
+      ],
+      [
+       "저녁",
+       "dinner, evening"
+      ],
+      [
+       "먹다",
+       "to eat"
+      ]
+     ]
+    }
+   ],
+   "later": [
+    {
+     "id": "g37-l1",
+     "ask": "'I drink water before I exercise.'",
+     "answer": "운동하기 전에 물을 마셔요.",
+     "right": "{me}(항상|보통)?(운동(을)?하기전에{me}(항상|보통)?물(을)?|물(을)?운동(을)?하기전에)(마셔요|마십니다)",
+     "near": "{me}운동하기전애물을마셔요",
+     "wrong": {
+      "운동했기": "no_past",
+      "운동하전|운동한전|운동하는전|운동해기": "before_gi",
+      "마시기전에": "swapped",
+      "물(를|이|에)마": "object"
+     },
+     "words": [
+      [
+       "운동하다",
+       "to exercise"
+      ],
+      [
+       "물",
+       "water"
+      ],
+      [
+       "마시다",
+       "to drink"
+      ]
+     ]
+    },
+    {
+     "id": "g37-l2",
+     "ask": "'I cleaned my room before my friend came.'",
+     "answer": "친구가 오기 전에 방을 청소했어요.",
+     "right": "{me}((제)?친구(가)?오기전에{me}(제|내)?방(을)?|(제|내)?방을(제)?친구가오기전에)청소(를)?했(어요|습니다)",
+     "near": "{me}친구가오기전애방을청소했어요",
+     "wrong": {
+      "왔기": "no_past",
+      "오전에|온전에|오는전에|와기": "before_gi",
+      "청소하기전에": "swapped",
+      "청소해요": "need_past",
+      "친구(는|를|에)오": "subject"
+     },
+     "words": [
+      [
+       "친구",
+       "friend"
+      ],
+      [
+       "오다",
+       "to come"
+      ],
+      [
+       "방",
+       "room"
+      ],
+      [
+       "청소하다",
+       "to clean"
+      ]
+     ]
+    },
+    {
+     "id": "g37-l3",
+     "ask": "'I slept after I read the book.' Use a word for 'after'.",
+     "answer": "책을 읽은 후에 잤어요.",
+     "right": "{me}(어제)?(그|이)?책(을)?읽은(후에|다음에|뒤에|후|다음){me}잤(어요|습니다)",
+     "other": "{me}책(을)?읽고(나서)?잤(어요|습니다)",
+     "wrong": {
+      "읽후|읽는후|읽었|읽기후": "after_n",
+      "전에": "swapped",
+      "자요$": "need_past"
+     },
+     "words": [
+      [
+       "책",
+       "book"
+      ],
+      [
+       "읽다",
+       "to read"
+      ],
+      [
+       "자다",
+       "to sleep"
+      ]
+     ]
+    },
+    {
+     "id": "g37-l4",
+     "ask": "You're teaching a cooking class. 'Please wash your hands before you cook.'",
+     "answer": "요리하기 전에 손을 씻으세요.",
+     "right": "(요리(를)?하기전에(먼저|꼭)*손(을)?(먼저|꼭)*|손(을)?요리하기전에)씻(으세요|으십시오|어주세요)",
+     "near": "요리하기전에손(을)?씻으새요",
+     "wrong": {
+      "요리했기": "no_past",
+      "요리하전|요리한전|요리하는전": "before_gi",
+      "씻세|씻어세": "eu_missing",
+      "씻기전에": "swapped",
+      "씻어요": "statement"
+     },
+     "words": [
+      [
+       "요리하다",
+       "to cook"
+      ],
+      [
+       "손",
+       "hand"
+      ],
+      [
+       "씻다",
+       "to wash"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g25",
+   "title": "보다",
+   "job": "Compare two things",
+   "form_ask": "Fill the gap",
+   "rule": [
+    [
+     "보다 goes on the 'than' side",
+     "어제보다 = than yesterday"
+    ],
+    [
+     "The other side takes 이/가 or 은/는",
+     "오늘이 어제보다 추워요."
+    ],
+    [
+     "You can swap the order",
+     "어제보다 오늘이 추워요."
+    ],
+    [
+     "더 (more) is optional",
+     "어제보다 더 추워요."
+    ]
+   ],
+   "watch": "The describing word doesn't change. There's no '-er' ending. 생각보다 is a handy set phrase: 'than I thought'.",
+   "choose": [
+    {
+     "id": "g25-c1",
+     "ask": "버스보다 택시가 비싸요. Which costs more?",
+     "options": [
+      "The taxi",
+      "The bus"
+     ],
+     "why": "보다 is on the bus, so the taxi is being compared against it."
+    },
+    {
+     "id": "g25-c2",
+     "ask": "제 친구는 저보다 키가 커요. Who is taller?",
+     "options": [
+      "My friend",
+      "Me"
+     ],
+     "why": "저보다 means 'than me'."
+    }
+   ],
+   "examples": [
+    {
+     "ko": "오늘은 어제보다 날씨가 좋은걸요.",
+     "en": "The weather's nicer today than yesterday."
+    },
+    {
+     "ko": "이 책 생각보다 재미있는데요.",
+     "en": "This book is more fun than I thought."
+    },
+    {
+     "ko": "제 것보다 언니 옷이 더 예쁜 것 같아요.",
+     "en": "I think your clothes are prettier than mine. (to an older sister)"
+    },
+    {
+     "ko": "언니는 나보다 세 살이 많았다.",
+     "en": "My older sister was three years older than me. (written style)"
+    }
+   ],
+   "forms": [
+    {
+     "id": "g25-f1",
+     "type": "fill",
+     "base": "물보다 커피___ 비싸요.",
+     "en": "Coffee costs more than water.",
+     "answer": "가",
+     "right": "가|는",
+     "wrong": {
+      "이|은": "conjugation_particle",
+      "보다": "than_side"
+     },
+     "words": []
+    },
+    {
+     "id": "g25-f2",
+     "type": "fill",
+     "base": "비행기가 기차___ 빨라요.",
+     "en": "Planes are faster than trains.",
+     "answer": "보다",
+     "right": "보다|보다더",
+     "wrong": {
+      "가|는|이|은": "than_needed",
+      "더": "than_needed"
+     },
+     "words": []
+    },
+    {
+     "id": "g25-f3",
+     "type": "fill",
+     "base": "오늘은 어제___ 바빠요.",
+     "en": "I'm busier today than yesterday.",
+     "answer": "보다",
+     "right": "보다|보다더",
+     "wrong": {
+      "가|는|이|은|에": "than_needed",
+      "더": "than_needed"
+     },
+     "words": []
+    }
+   ],
+   "make": [
+    {
+     "id": "g25-m1",
+     "ask": "'Today is colder than yesterday.'",
+     "answer": "오늘이 어제보다 추워요.",
+     "right": "(오늘(이|은)?어제보다|어제보다오늘(이|은)?)(날씨가)?(더|좀|훨씬|조금|좀더|훨씬더)?(추워요|춥습니다|춥네요)",
+     "near": "오늘(이|은)어제보다(더)?추어요",
+     "wrong": {
+      "오늘보다": "than_side",
+      "(어제|오늘)(이|가|은|는)보다|보다어제": "than_before",
+      "춥어|춥아|추와": "b_change",
+      "오늘(가|는)": "conjugation_particle"
+     },
+     "words": [
+      [
+       "오늘",
+       "today"
+      ],
+      [
+       "어제",
+       "yesterday"
+      ],
+      [
+       "춥다",
+       "cold (weather)"
+      ]
+     ]
+    },
+    {
+     "id": "g25-m2",
+     "ask": "'My younger sibling is taller than me.'",
+     "answer": "동생이 저보다 키가 커요.",
+     "right": "((제|내)?(여|남)?동생(이|은)(저|나)보다(키가)?|(저|나)보다(제|내)?(여|남)?동생(이|은)(키가)?|(제|내)?동생(이|은)키가(저|나)보다)(더|좀|훨씬|조금)?(커요|큽니다)",
+     "wrong": {
+      "동생보다": "than_side",
+      "크어요|크아요|카요": "eu_adj",
+      "키(이|를|은)": "conjugation_particle",
+      "(저|나)(는|가)보다": "than_before",
+      "작아": "opposite"
+     },
+     "words": [
+      [
+       "동생",
+       "younger sibling"
+      ],
+      [
+       "키",
+       "height"
+      ],
+      [
+       "크다",
+       "big, tall"
+      ]
+     ]
+    },
+    {
+     "id": "g25-m3",
+     "ask": "'Korean is more fun than English.'",
+     "answer": "한국어가 영어보다 재미있어요.",
+     "right": "(한국(어|말)(가|이|는|은)영어보다|영어보다한국(어|말)(가|이|는|은))(더|좀|훨씬|조금)?재(미있|밌)(어요|습니다)",
+     "near": "한국어(가|는)영어보다(더)?재미(이써|있써)요",
+     "wrong": {
+      "한국어보다": "than_side",
+      "(영어|한국어)(가|는)보다": "than_before",
+      "재미있아|재미있요": "aeo_adj",
+      "한국어(이|은)": "conjugation_particle"
+     },
+     "words": [
+      [
+       "한국어",
+       "Korean language"
+      ],
+      [
+       "영어",
+       "English language"
+      ],
+      [
+       "재미있다",
+       "fun, interesting"
+      ]
+     ]
+    },
+    {
+     "id": "g25-m4",
+     "ask": "'The film was longer than I thought.'",
+     "answer": "영화가 생각보다 길었어요.",
+     "right": "((그|이)?영화(가|는)생각(했던것)?보다|생각보다(그|이)?영화(가|는))(더|좀|훨씬|조금)?길(었어요|었습니다|었네요|더라고요)",
+     "wrong": {
+      "영화보다": "than_side",
+      "길았|기렀|길렀": "aeo_adj",
+      "길어요|깁니다": "need_past",
+      "영화(이|은)": "conjugation_particle"
+     },
+     "words": [
+      [
+       "영화",
+       "film"
+      ],
+      [
+       "생각",
+       "thought"
+      ],
+      [
+       "길다",
+       "long"
+      ]
+     ]
+    }
+   ],
+   "later": [
+    {
+     "id": "g25-l1",
+     "ask": "'Taxis are more expensive than buses.'",
+     "answer": "택시가 버스보다 비싸요.",
+     "right": "(택시(가|는)버스보다|버스보다택시(가|는))(더|좀|훨씬|조금)?비(싸요|쌉니다)",
+     "wrong": {
+      "택시보다": "than_side",
+      "(버스|택시)(가|는)보다": "than_before",
+      "비싸아|비싸어": "aeo_adj",
+      "택시(이|은)": "conjugation_particle"
+     },
+     "words": [
+      [
+       "택시",
+       "taxi"
+      ],
+      [
+       "버스",
+       "bus"
+      ],
+      [
+       "비싸다",
+       "expensive"
+      ]
+     ]
+    },
+    {
+     "id": "g25-l2",
+     "ask": "'Cats are smaller than dogs.'",
+     "answer": "고양이가 개보다 작아요.",
+     "right": "(고양이(가|는)(개|강아지)보다|(개|강아지)보다고양이(가|는))(더|좀|훨씬|조금)?(작아요|작습니다)",
+     "wrong": {
+      "고양이보다": "than_side",
+      "(개|고양이)(가|는)보다": "than_before",
+      "작어": "aeo_adj",
+      "적어|적습": "small_few",
+      "고양이(이|은)": "conjugation_particle"
+     },
+     "words": [
+      [
+       "고양이",
+       "cat"
+      ],
+      [
+       "개",
+       "dog"
+      ],
+      [
+       "작다",
+       "small"
+      ]
+     ]
+    },
+    {
+     "id": "g25-l3",
+     "ask": "'The exam was harder than I thought.'",
+     "answer": "시험이 생각보다 어려웠어요.",
+     "right": "((그|이번)?시험(이|은)생각(했던것)?보다|생각보다(그|이번)?시험(이|은))(더|좀|훨씬|조금)?어려웠(어요|습니다)",
+     "wrong": {
+      "시험보다": "than_side",
+      "어렵었|어렵았|어려왔": "b_change",
+      "어려워요|어렵습": "need_past",
+      "시험(가|는)": "conjugation_particle"
+     },
+     "words": [
+      [
+       "시험",
+       "exam"
+      ],
+      [
+       "생각",
+       "thought"
+      ],
+      [
+       "어렵다",
+       "difficult"
+      ]
+     ]
+    },
+    {
+     "id": "g25-l4",
+     "ask": "'This bag is bigger than that bag.' That bag is far from you both.",
+     "answer": "이 가방이 저 가방보다 커요.",
+     "right": "(이가방(이|은)저(가방|것|거)보다|저(가방|것|거)보다이가방(이|은))(더|좀|훨씬|조금)?(커요|큽니다)",
+     "wrong": {
+      "이가방보다": "than_side",
+      "크어요|크아요|카요": "eu_adj",
+      "가방(이|은|가|는)보다": "than_before",
+      "가방(가|는)": "conjugation_particle"
+     },
+     "words": [
+      [
+       "이",
+       "this"
+      ],
+      [
+       "저",
+       "that (far away)"
+      ],
+      [
+       "가방",
+       "bag"
+      ],
+      [
+       "크다",
+       "big, tall"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g31",
+   "title": "-(으)니까",
+   "job": "Give a reason for advice or a suggestion",
+   "form_ask": "Make the -(으)니까 form",
+   "rule": [
+    [
+     "Ends in a vowel",
+     "바쁘다 → 바쁘니까"
+    ],
+    [
+     "Ends in a consonant",
+     "좋다 → 좋으니까"
+    ],
+    [
+     "Ends in ㅂ: often 우",
+     "춥다 → 추우니까"
+    ],
+    [
+     "Past is fine",
+     "늦었어요 → 늦었으니까"
+    ]
+   ],
+   "watch": "You already use -아/어서 well: 버스가 안 와서 늦었어요. Keep it for plain reasons, sorry and thanks. When the second half tells or invites someone (-세요, -(으)ㄹ까요?), switch to -(으)니까.",
+   "choose": [
+    {
+     "id": "g31-c1",
+     "ask": "'It's cold, so please close the window.'  ___ 창문을 닫으세요.",
+     "options": [
+      "추우니까",
+      "추워서"
+     ],
+     "why": "닫으세요 is a request, so -(으)니까."
+    },
+    {
+     "id": "g31-c2",
+     "ask": "'Sorry I'm late.'  ___ 죄송합니다.",
+     "options": [
+      "늦어서",
+      "늦으니까"
+     ],
+     "why": "Sorry and thank you take -아/어서."
+    },
+    {
+     "id": "g31-c3",
+     "ask": "'The weather's nice, so shall we walk?'  날씨가 ___ 걸을까요?",
+     "options": [
+      "좋으니까",
+      "좋아서"
+     ],
+     "why": "걸을까요? is a suggestion, so -(으)니까."
+    }
+   ],
+   "examples": [
+    {
+     "ko": "날씨가 추우니까 따뜻하게 입으세요.",
+     "en": "It's cold, so dress warmly."
+    },
+    {
+     "ko": "시간이 없으니까 지하철을 탈까요?",
+     "en": "We don't have time, so shall we take the subway?"
+    },
+    {
+     "ko": "지금 안 계시니까 조금 있다가 오세요.",
+     "en": "They're not in just now, so please come a bit later."
+    },
+    {
+     "ko": "오늘은 시간이 늦었으니까 내일 다시 이야기합시다.",
+     "en": "It's late today, so let's talk again tomorrow."
+    }
+   ],
+   "forms": [
+    {
+     "id": "g31-f1",
+     "base": "바쁘다",
+     "en": "to be busy",
+     "answer": "바쁘니까",
+     "right": "바쁘니(까|깐)",
+     "wrong": {
+      "바쁘으": "eu_extra",
+      "바빠니": "stem",
+      "바빠서": "reason_form"
+     },
+     "words": []
+    },
+    {
+     "id": "g31-f2",
+     "base": "많다",
+     "en": "to be a lot",
+     "answer": "많으니까",
+     "right": "많으니(까|깐)",
+     "near": "만으니까",
+     "wrong": {
+      "많니": "eu_missing",
+      "많아니": "stem",
+      "많아서": "reason_form"
+     },
+     "words": []
+    },
+    {
+     "id": "g31-f3",
+     "base": "덥다",
+     "en": "to be hot",
+     "answer": "더우니까",
+     "right": "더우니(까|깐)",
+     "wrong": {
+      "덥": "b_change",
+      "더워니": "stem",
+      "더워서": "reason_form"
+     },
+     "words": []
+    },
+    {
+     "id": "g31-f4",
+     "base": "왔어요",
+     "en": "came",
+     "answer": "왔으니까",
+     "right": "왔으니(까|깐)",
+     "wrong": {
+      "왔니": "eu_missing",
+      "왔어니|왔어요니": "stem",
+      "와서|왔어서": "reason_form"
+     },
+     "words": []
+    }
+   ],
+   "make": [
+    {
+     "id": "g31-m1",
+     "ask": "Give the reason, then ask: 'It's cold, so please close the door.'",
+     "answer": "추우니까 문을 닫으세요.",
+     "right": "(날씨가|밖이|너무|좀)*추우니(까|깐)문(을)?(좀)?닫(으세요|아주세요|으십시오|아주시겠어요)",
+     "near": "추우니까문(을)?닫(으새요|아주새요)",
+     "wrong": {
+      "추워서|추어서": "reason_command",
+      "춥으|춥니": "b_change",
+      "닫세": "eu_missing",
+      "문(를|이|에)닫": "object"
+     },
+     "words": [
+      [
+       "춥다",
+       "cold (weather)"
+      ],
+      [
+       "문",
+       "door"
+      ],
+      [
+       "닫다",
+       "to close"
+      ]
+     ]
+    },
+    {
+     "id": "g31-m2",
+     "ask": "Give the reason, then suggest: 'The weather's nice, so shall we go to the park?'",
+     "answer": "날씨가 좋으니까 공원에 갈까요?",
+     "right": "(오늘(은)?)?날씨(가|도)?(정말|너무|아주)?좋으니(까|깐)(우리|같이)*공원(에|으로)?(같이|우리|산책하러|놀러)*(갈까요|갈래요|가요|갑시다|가실래요)",
+     "wrong": {
+      "좋아서": "reason_command",
+      "좋니까|조니까": "eu_missing",
+      "좋아니": "stem",
+      "공원에서": "place_go",
+      "날씨(는|이)좋": "conjugation_particle"
+     },
+     "words": [
+      [
+       "날씨",
+       "weather"
+      ],
+      [
+       "좋다",
+       "good, nice"
+      ],
+      [
+       "공원",
+       "park"
+      ],
+      [
+       "가다",
+       "to go"
+      ]
+     ]
+    },
+    {
+     "id": "g31-m3",
+     "ask": "Give the reason, then suggest: 'I'm busy today, so shall we meet tomorrow?'",
+     "answer": "오늘은 바쁘니까 내일 만날까요?",
+     "right": "{me}오늘(은)?{me}(좀|너무)?바쁘니(까|깐)(우리)?내일(은)?(만날까요|만날래요|만나요|만납시다|봐요|볼까요)",
+     "wrong": {
+      "바빠서": "reason_command",
+      "바쁘으": "eu_extra",
+      "바빠니": "stem"
+     },
+     "words": [
+      [
+       "오늘",
+       "today"
+      ],
+      [
+       "바쁘다",
+       "busy"
+      ],
+      [
+       "내일",
+       "tomorrow"
+      ],
+      [
+       "만나다",
+       "to meet"
+      ]
+     ]
+    },
+    {
+     "id": "g31-m4",
+     "ask": "Give the reason, then advise: 'There are a lot of people, so please be careful.'",
+     "answer": "사람이 많으니까 조심하세요.",
+     "right": "(여기(는|에)?)?사람(이|들이)?(너무|아주)?많으니(까|깐)(꼭)?조심(하세요|하십시오|해주세요)",
+     "near": "사람(이)?(많|만)으니까조심하새요",
+     "wrong": {
+      "많아서": "reason_command",
+      "많니": "eu_missing",
+      "많아니": "stem",
+      "사람(가|을|를)많": "subject",
+      "조심해요": "statement"
+     },
+     "words": [
+      [
+       "사람",
+       "person"
+      ],
+      [
+       "많다",
+       "to be a lot"
+      ],
+      [
+       "조심하다",
+       "to be careful"
+      ]
+     ]
+    },
+    {
+     "id": "g31-m5",
+     "ask": "Give the reason: 'It's late, so please go home.' Start from 늦었어요.",
+     "answer": "늦었으니까 집에 가세요.",
+     "right": "(시간이|너무|많이)*늦었으니(까|깐)(이제|빨리|어서)*집(에|으로)(이제|빨리|어서)*(가세요|가십시오|들어가세요|돌아가세요)",
+     "other": "(시간이|너무)*늦으니까(빨리)?집에(빨리)?가세요",
+     "wrong": {
+      "늦어서|늦었어서": "reason_command",
+      "늦었니": "eu_missing",
+      "늦었어니|늦었어요니": "stem",
+      "집에서|집을": "place_go"
+     },
+     "words": [
+      [
+       "늦었어요",
+       "it's late, I was late"
+      ],
+      [
+       "집",
+       "home, house"
+      ],
+      [
+       "가다",
+       "to go"
+      ]
+     ]
+    }
+   ],
+   "later": [
+    {
+     "id": "g31-l1",
+     "ask": "Reason, then advice: 'It's hot, so please drink a lot of water.'",
+     "answer": "더우니까 물을 많이 마시세요.",
+     "right": "(날씨가|오늘은|너무)*더우니(까|깐)(물(을)?많이|많이물(을)?)(마시|드|드시)(세요|십시오)",
+     "near": "더우니까물(을)?많이(마시|드)새요",
+     "wrong": {
+      "더워서": "reason_command",
+      "덥": "b_change",
+      "더워니": "stem",
+      "마셔요": "statement"
+     },
+     "words": [
+      [
+       "덥다",
+       "hot (weather)"
+      ],
+      [
+       "물",
+       "water"
+      ],
+      [
+       "많이",
+       "a lot"
+      ],
+      [
+       "마시다",
+       "to drink"
+      ]
+     ]
+    },
+    {
+     "id": "g31-l2",
+     "ask": "You arrive late to class. 'I'm sorry I'm late.'",
+     "answer": "늦어서 죄송합니다.",
+     "right": "(너무|많이)?늦어서(정말|너무)?(죄송합니다|죄송해요|미안합니다|미안해요)",
+     "near": "늦어서(죄송함니다|제송합니다)",
+     "wrong": {
+      "늦으니까|늦었으니까|늦니까": "reason_sorry",
+      "늦었어서": "seo_past"
+     },
+     "words": [
+      [
+       "늦다",
+       "to be late"
+      ],
+      [
+       "죄송하다",
+       "to be sorry (formal)"
+      ]
+     ]
+    },
+    {
+     "id": "g31-l3",
+     "ask": "Reason, then advice: 'This book is easy, so please read it.'",
+     "answer": "이 책은 쉬우니까 읽으세요.",
+     "right": "이책(은|이)?(아주|정말)?쉬우니(까|깐)(한번|꼭)?(읽으(세요|십시오)|읽어(보세요|보십시오|주세요))",
+     "near": "이책(은|이)쉬우니까읽으새요",
+     "wrong": {
+      "쉬워서": "reason_command",
+      "쉽": "b_change",
+      "쉬워니": "stem",
+      "읽세": "eu_missing",
+      "읽어요": "statement"
+     },
+     "words": [
+      [
+       "책",
+       "book"
+      ],
+      [
+       "쉽다",
+       "easy"
+      ],
+      [
+       "읽다",
+       "to read"
+      ]
+     ]
+    },
+    {
+     "id": "g31-l4",
+     "ask": "Yesterday's plain reason: 'I was ill, so I couldn't go to school.'",
+     "answer": "아파서 학교에 못 갔어요.",
+     "right": "{me}(어제(는)?)?{me}(많이|너무|몸이|배가|머리가)*아파서(어제)?학교(에)?(못갔|가지못했|갈수없었)(어요|습니다)",
+     "wrong": {
+      "아팠어서": "seo_past",
+      "아프어서|아프아서|아퍼서": "aeo_adj",
+      "안갔|안가": "could_not",
+      "학교에서|학교를못": "place_go"
+     },
+     "words": [
+      [
+       "아프다",
+       "to be ill, hurt"
+      ],
+      [
+       "학교",
+       "school"
+      ],
+      [
+       "못",
+       "can't, couldn't"
+      ],
+      [
+       "가다",
+       "to go"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g12",
+   "title": "Counting words",
+   "job": "Count things, order food and tell the time",
+   "form_ask": "Write it in Korean words",
+   "rule": [
+    [
+     "한, 두, 세, 네 with",
+     "개 things · 명 people · 잔 cups · 그릇 bowls · 병 bottles · 시 o'clock · 살 years old"
+    ],
+    [
+     "일, 이, 삼, 사 with",
+     "분 minutes · 원 won · 인분 portions"
+    ],
+    [
+     "Order",
+     "thing + number + counter: 물 한 잔"
+    ]
+   ],
+   "watch": "A bowl is 그릇 and a portion of food is 인분: 두 그릇, but 이 인분. In a time range, say 시 both times: 두 시부터 네 시까지.",
+   "choose": [
+    {
+     "id": "g12-c1",
+     "ask": "Two bowls of 냉면, please.",
+     "options": [
+      "냉면 두 그릇 주세요.",
+      "냉면 두 잔 주세요.",
+      "냉면 두 명 주세요."
+     ],
+     "why": "잔 is for cups and 명 is for people."
+    },
+    {
+     "id": "g12-c2",
+     "ask": "Two portions of meat, please.",
+     "options": [
+      "고기 이 인분 주세요.",
+      "고기 두 분 주세요."
+     ],
+     "why": "인분 is a portion and takes 이. 두 분 is a respectful 'two people'."
+    }
+   ],
+   "examples": [
+    {
+     "ko": "여기 시원한 물 한 잔만 주세요.",
+     "en": "Just a glass of cold water here, please."
+    },
+    {
+     "ko": "한 그릇 더 주세요.",
+     "en": "One more bowl, please."
+    },
+    {
+     "ko": "여기 고기 이 인분만 주세요.",
+     "en": "Two portions of meat here, please."
+    },
+    {
+     "ko": "다섯 시 삼십 분이에요.",
+     "en": "It's 5:30."
+    }
+   ],
+   "forms": [
+    {
+     "id": "g12-f1",
+     "base": "2 bowls",
+     "en": "in Korean words",
+     "answer": "두 그릇",
+     "right": "두그릇",
+     "near": "두그륵|두그룻",
+     "wrong": {
+      "둘": "short_number",
+      "이그릇": "number_set",
+      "잔|개|분|명": "counter"
+     },
+     "words": []
+    },
+    {
+     "id": "g12-f2",
+     "base": "3 cups",
+     "en": "in Korean words",
+     "answer": "세 잔",
+     "right": "세잔",
+     "near": "새잔|세전",
+     "wrong": {
+      "셋": "short_number",
+      "삼": "number_set",
+      "그릇|개|병|명": "counter"
+     },
+     "words": []
+    },
+    {
+     "id": "g12-f3",
+     "base": "4:10",
+     "en": "the time, in Korean words",
+     "answer": "네 시 십 분",
+     "right": "네시십분",
+     "near": "내시십분",
+     "wrong": {
+      "넷": "short_number",
+      "사시|열분": "number_set"
+     },
+     "words": []
+    },
+    {
+     "id": "g12-f4",
+     "base": "20 years old",
+     "en": "in Korean words",
+     "answer": "스무 살",
+     "right": "스무살",
+     "near": "스므살",
+     "other": "이십세",
+     "wrong": {
+      "스물": "short_number",
+      "이십살": "number_set"
+     },
+     "words": []
+    },
+    {
+     "id": "g12-f5",
+     "base": "3 portions",
+     "en": "in Korean words",
+     "answer": "삼 인분",
+     "right": "삼인분",
+     "wrong": {
+      "세인|셋인": "number_set",
+      "그릇|개|명|삼분|세분": "counter"
+     },
+     "words": []
+    }
+   ],
+   "make": [
+    {
+     "id": "g12-m1",
+     "ask": "Order two bowls of cold noodles.",
+     "answer": "냉면 두 그릇 주세요.",
+     "right": "(저기요|여기요|여기)*냉면(을)?두그릇(만|좀)?주(세요|시겠어요)",
+     "near": "냉면두(그륵|그룻)주세요|냉면두그릇주새요",
+     "other": "(저기요|여기요|여기)*냉면(두개|둘|이인분)(만|좀)?주세요",
+     "wrong": {
+      "둘그릇": "short_number",
+      "이그릇": "number_set",
+      "두(잔|명|분|인분|병)": "counter",
+      "두냉면|그릇냉면": "number_order"
+     },
+     "words": [
+      [
+       "냉면",
+       "cold noodles"
+      ]
+     ]
+    },
+    {
+     "id": "g12-m2",
+     "ask": "A museum's hours are 2:00–4:00. Write 'from two o'clock to four o'clock' in words.",
+     "answer": "두 시부터 네 시까지",
+     "right": "(오후)?두시부터(오후)?네시까지(예요|이에요|입니다|해요|열어요)?",
+     "near": "두시부터내시까지",
+     "other": "두시에서네시까지",
+     "wrong": {
+      "두부터|둘부터|네까지|넷까지": "hour_twice",
+      "이시|사시": "number_set",
+      "둘시|넷시": "short_number"
+     },
+     "words": []
+    },
+    {
+     "id": "g12-m3",
+     "ask": "'I have two younger siblings.'",
+     "answer": "동생이 두 명 있어요.",
+     "right": "{me}((여|남)?동생(이|은)?(두명|둘|두사람)(이)?)있(어요|습니다)",
+     "wrong": {
+      "둘명": "short_number",
+      "이명": "number_set",
+      "두(개|마리|분|살)": "counter",
+      "두동생|두명동생": "number_order",
+      "동생(가|을|를)": "subject"
+     },
+     "words": [
+      [
+       "동생",
+       "younger sibling"
+      ],
+      [
+       "있다",
+       "to have, there is"
+      ]
+     ]
+    },
+    {
+     "id": "g12-m4",
+     "ask": "At a café: 'Two coffees and one water, please.' Use the word for cups.",
+     "answer": "커피 두 잔하고 물 한 잔 주세요.",
+     "right": "(저기요|여기요|여기)*(커피두잔{and}물한(잔|컵|병)|물한(잔|컵|병){and}커피두잔)(만|좀)?주(세요|시겠어요)",
+     "near": "커피두(전|잔){and}물한(전|잔)주(세요|새요)",
+     "other": "(여기)?커피(두개|둘){and}물(하나|한개|한잔)주세요",
+     "wrong": {
+      "둘잔|하나잔": "short_number",
+      "이잔|일잔": "number_set",
+      "두(그릇|명|분)|한(그릇|명)": "counter",
+      "두커피|한물|두잔커피": "number_order"
+     },
+     "words": [
+      [
+       "커피",
+       "coffee"
+      ],
+      [
+       "물",
+       "water"
+      ]
+     ]
+    },
+    {
+     "id": "g12-m5",
+     "ask": "'I get up at seven.' Use Korean words, not digits.",
+     "answer": "일곱 시에 일어나요.",
+     "right": "{me}(매일|보통)?(아침)?(에)?일곱시에(매일|보통)?일어(나요|납니다)",
+     "near": "{me}(아침)?일곱시일어나요",
+     "wrong": {
+      "칠시": "number_set",
+      "일곱에": "hour_twice",
+      "일곱시(에서|를|을)": "time_e",
+      "일어나아|일어나어": "aeo_adj"
+     },
+     "words": [
+      [
+       "일어나다",
+       "to get up"
+      ]
+     ]
+    }
+   ],
+   "later": [
+    {
+     "id": "g12-l1",
+     "ask": "At a restaurant: 'Two portions of meat, please.'",
+     "answer": "고기 이 인분 주세요.",
+     "right": "(저기요|여기요|여기)*고기(를)?이인분(만|좀)?주(세요|시겠어요)",
+     "near": "고기이인분주새요",
+     "wrong": {
+      "두인분|둘인분": "number_set",
+      "두분|이분|두그릇|두명": "counter",
+      "이인분고기": "number_order"
+     },
+     "words": [
+      [
+       "고기",
+       "meat"
+      ]
+     ]
+    },
+    {
+     "id": "g12-l2",
+     "ask": "Opening hours are 10:00–12:00. Write 'from ten o'clock to twelve o'clock' in words.",
+     "answer": "열 시부터 열두 시까지",
+     "right": "(오전)?열시부터(낮)?열두시까지(예요|이에요|입니다|해요|열어요)?",
+     "other": "열시에서열두시까지",
+     "wrong": {
+      "열부터|열두까지|열둘까지": "hour_twice",
+      "십시|십이시": "number_set",
+      "열둘시": "short_number"
+     },
+     "words": []
+    },
+    {
+     "id": "g12-l3",
+     "ask": "'I drank two cups of coffee.'",
+     "answer": "커피를 두 잔 마셨어요.",
+     "right": "{me}(오늘|어제)?(커피(를)?두잔(을)?|커피두잔을)마셨(어요|습니다)",
+     "near": "{me}커피(를)?두전마셨어요",
+     "wrong": {
+      "둘잔": "short_number",
+      "이잔": "number_set",
+      "두(개|그릇|병|명)": "counter",
+      "두커피|두잔커피": "number_order",
+      "마셔요": "need_past",
+      "커피을": "object"
+     },
+     "words": [
+      [
+       "커피",
+       "coffee"
+      ],
+      [
+       "마시다",
+       "to drink"
+      ]
+     ]
+    },
+    {
+     "id": "g12-l4",
+     "ask": "'There are four people.' Use the everyday counter for people.",
+     "answer": "사람이 네 명 있어요.",
+     "right": "((여기(에)?)?사람(이|은)?(네명|넷)(이)?|네명(이)?|네사람이)있(어요|습니다)",
+     "near": "사람이내명있어요",
+     "wrong": {
+      "넷명": "short_number",
+      "사명": "number_set",
+      "네(개|마리|살|잔)": "counter",
+      "네명사람": "number_order",
+      "사람(가|을|를)": "subject"
+     },
+     "words": [
+      [
+       "사람",
+       "person"
+      ],
+      [
+       "있다",
+       "to have, there is"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
+}
