@@ -4,9 +4,16 @@ Source IDs refer to `SOURCES.md`.
 
 ## 1. The backbone: the Korean national standard
 
-국제 통용 한국어 표준 교육과정 was developed in four stages between 2010 and 2017 (K1). It has six levels and **336 grammar items**: 45, 45, 67 and 67 at levels 1–4, which leaves 112 across levels 5–6. The search summary did not give the vocabulary counts.
+국제 통용 한국어 표준 교육과정 was developed in four stages between 2010 and 2017 (K1). A government notice followed in 2020 (K1c).
 
-**Decision:** use it as the coverage checklist. Do not copy any textbook's order. K10 found that beginner textbooks share few grammar items, so there is no consensus sequence to inherit, and we can sequence by usefulness and dependency.
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | Total |
+|---|---|---|---|---|---|---|---|
+| Grammar items | 45 | 45 | 67 | 67 | 56 | 56 | 336 |
+| Words | 735 | 1,100 | 1,655 | 2,200 | 2,365 | 2,580 | 10,635 |
+
+It also lists 72 pronunciation items, including "real-world pronunciation" (현실 발음), and says pronunciation should be taught steadily from the start. It suggests 72 to 200 class hours per level. The full graded lists are in `data/reference`, free to use with attribution.
+
+**Decision:** use it as the coverage checklist. Do not copy any textbook's order. K10 found that beginner textbooks share few grammar items, so there is no consensus sequence to inherit, and we can sequence by usefulness and dependency. Our bands 1–2 cover all 90 official level 1–2 items, checked automatically.
 
 ## 2. Programmes and textbooks
 
@@ -54,7 +61,8 @@ The US State Department lists 2,200 class hours for Korean (K13), for full-time 
 1. Sound and listening run beside everything, from the first session.
 2. 해요체 first. 반말 recognition early, because messages from friends and idols use it. 반말 production once the social rules are clear. 합니다체 recognised early, produced later.
 3. Teach chunks before analysis (`잘 먹겠습니다`), then link each to its grammar when that arrives.
-4. A concept opens when its prerequisites are *usable*, not perfect.
-5. Contrasting forms are taught apart, then practised together.
-6. Each unit ends with a task a Korean speaker would recognise as real.
-7. English explanation fades by familiarity with the words used in the explanation, not by calendar.
+4. Pronunciation and real-world reductions run through every band, as the standard recommends.
+5. A concept opens when its prerequisites are *usable*, not perfect.
+6. Contrasting forms are taught apart, then practised together.
+7. Each unit ends with a task a Korean speaker would recognise as real.
+8. English explanation fades by familiarity with the words used in the explanation, not by calendar.

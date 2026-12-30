@@ -6,7 +6,7 @@ A phase ends when its criteria are met, not on a date.
 
 | Phase | Deliver | Done when |
 |---|---|---|
-| **0 Research** (first pass done) | Research documents | ★ sources read in full or marked unavailable; standard's level 1–2 grammar compared with our graph; data licences settled |
+| **0 Research** (first pass done) | Research documents | ★ sources read; graph covers the standard's level 1–2 grammar (**done**); graded lists and dictionary licences settled (**done**); frequency and audio sources chosen |
 | **1 Educational design** (drafted) | Learner model, map, placement, standards | A Korean teacher has reviewed the band 0–2 graph; two full sample units on paper; placement item plan |
 | **2 Foundation** | Project skeleton, schemas, event store, export, automated checks | Installs on phone and computer, works offline, data survives export and re-import |
 | **3a Korean tools** | Hangul, conjugator, sound rules, answer checking | Passes reviewed tables; at most 2% of valid answers wrongly rejected in a test set of 500+ |
@@ -26,7 +26,7 @@ Accessibility, privacy and content review apply in every phase, not just phase 8
 | Risk | Response |
 |---|---|
 | Unnatural or wrong Korean | Human reviewer; visible status; small volume |
-| Good audio is scarce | Decide source before 4a; several voices for ear training |
+| Good audio is scarce | Decide source before 4a; 2–4 voices are enough to start ear training |
 | Right answers rejected | Variant sets, "I can't tell", tracked rate |
 | Scope swallows quality | Thin slice first; Korean World waits |
 | The app replaces real Korean | Hand over to real input early; report outside use |

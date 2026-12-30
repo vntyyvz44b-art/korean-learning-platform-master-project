@@ -54,6 +54,7 @@ Open writing uses steps 3 and 5, plus 6 if available. The five labels (incorrect
 
 ## Open questions
 
-- Audio source and cost: recorded speakers, licensed synthetic voices, or both. Ear training needs several real voices.
-- 한국어기초사전 licence version, and access to frequency data.
+- Audio source and cost: recorded speakers, licensed synthetic voices, or both. Ear training needs 2–4 real voices to begin.
+- A spoken-Korean frequency source with a clear licence.
+- 한국어기초사전 text is CC BY-SA 2.0 KR, so derived content must carry the same licence. Kept in a separate package; its audio is licensed file by file.
 - ts-fsrs major version, 5.x or 6.x, chosen at Phase 3.

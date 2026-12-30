@@ -1,6 +1,6 @@
 # Testing
 
-No product code exists yet. In place now: `python3 tools/check_curriculum.py` (broken links, duplicates, loops, band order).
+No product code exists yet. In place now: `python3 tools/check_curriculum.py` (broken links, duplicates, loops, band order, coverage of the national standard's levels 1–2).
 
 | Layer | What must be true |
 |---|---|

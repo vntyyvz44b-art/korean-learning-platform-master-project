@@ -19,3 +19,6 @@ Add new entries. Do not rewrite old ones; mark them superseded.
 | 13 | 2026-12-30 | Korean World starts as small scenes; coins from tasks, cosmetics only | Education first | Learner testing |
 | 14 | 2026-12-30 | Only a qualified human can mark Korean `reviewed` | AI checking AI is not validation | – |
 | 15 | 2026-12-30 | First build is one narrow slice across all skills | Tests the riskiest assumptions early | – |
+| 16 | 2026-12-30 | Ear training is short and finite (about 400 min), 2–4 voices first | L2: plateau; extra voices gave beginners no benefit | Learner's own data differ |
+| 17 | 2026-12-30 | Conversation practice is goal-oriented | L11 | – |
+| 18 | 2026-12-30 | Bands 1–2 must cover official levels 1–2; enforced by script. First draft placed several items too late and was corrected | K1b | Reviewer advises otherwise |

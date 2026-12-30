@@ -1,16 +1,26 @@
-"""Check the foundation graph in docs/CURRICULUM_MAP.md. Exits 1 on any problem."""
-import re, sys
+"""Check the foundation graph in docs/CURRICULUM_MAP.md. Exits 1 on any problem.
+
+Checks unknown or duplicate ids, loops, band order, and that every level 1-2 item
+of the national standard is covered in the matching band.
+"""
+import csv, re, sys
 from pathlib import Path
 
-text = (Path(__file__).parent.parent / "docs/CURRICULUM_MAP.md").read_text("utf-8")
-nodes, problems = {}, []
+root = Path(__file__).parent.parent
+text = (root / "docs/CURRICULUM_MAP.md").read_text("utf-8")
+with open(root / "data/reference/standard_grammar.csv", encoding="utf-8") as f:
+    standard = {r["no"]: (int(r["level"]), r["form"]) for r in csv.DictReader(f)}
+nodes, problems, covered = {}, [], {}
 for line in text.splitlines():
     cells = [c.strip() for c in line.strip().strip("|").split("|")]
-    if len(cells) == 5 and re.fullmatch(r"[a-z]\d{2}", cells[0]):
+    if len(cells) == 6 and re.fullmatch(r"[a-z]\d{2}", cells[0]):
         if cells[0] in nodes:
             problems.append(f"duplicate id {cells[0]}")
         needs = [] if cells[3] == "-" else [n.strip() for n in cells[3].split(",")]
         nodes[cells[0]] = (int(cells[2]), needs)
+        if cells[5] != "-":
+            for n in cells[5].split(","):
+                covered.setdefault(n.strip(), []).append(int(cells[2]))
 if not nodes:
     problems.append("no concepts found")
 
@@ -20,6 +30,12 @@ for cid, (band, needs) in nodes.items():
             problems.append(f"{cid} needs unknown {n}")
         elif nodes[n][0] > band:
             problems.append(f"{cid} (band {band}) needs {n} from later band {nodes[n][0]}")
+
+for no, (level, form) in standard.items():
+    if level <= 2 and level not in covered.get(no, []):
+        problems.append(f"standard item {no} {form} (level {level}) not covered in band {level}")
+for no in covered.keys() - standard.keys():
+    problems.append(f"unknown standard item {no}")
 
 done, active = set(), set()
 def visit(c, path):
@@ -34,6 +50,7 @@ def visit(c, path):
 for c in nodes:
     visit(c, [])
 
-print(f"{len(nodes)} concepts, {len(problems)} problems")
+n_std = sum(level <= 2 for level, _ in standard.values())
+print(f"{len(nodes)} concepts, {n_std} standard items required, {len(problems)} problems")
 print("\n".join(problems))
 sys.exit(bool(problems))
