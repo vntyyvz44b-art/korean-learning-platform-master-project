@@ -17,9 +17,12 @@ Last updated 2026-12-30, session 1, second part.
 ## Waiting on the learner
 - Their opinion of the two sample units.
 - Which sample voices are clear and pleasant.
+- Whether they can open OSF 6WYHR in a browser, and whether to contact the Hallym set's creator.
+
+Cloud environment for this project: `korean-learning-platform`.
 
 ## Next steps, in order
 1. Read the 2020 official notice (K1c); use its achievement standards for can-do statements.
-2. Find real recordings for ear training (Zeroth-Korean first; its sites need allowing). Choose a spoken-frequency source.
+2. Fill the tense-consonant gap in ear training: OSF 6WYHR, the Hallym syllable set, Commons, Zeroth-Korean (`spikes/ear-training-audio`). Choose a spoken-frequency source.
 3. Write the placement item plan.
 4. Begin Phase 2, foundation, for phone and tablet.

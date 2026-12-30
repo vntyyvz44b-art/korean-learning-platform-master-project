@@ -17,3 +17,6 @@
 
 ## 2026-12-30: free voice test
 - Ten Supertonic 3 voices tested on 88 clips each with two recognisers. Method, numbers and limits in `spikes/free-voices`.
+
+## 2026-12-30: search for ear-training recordings
+- Seven sources assessed, FLEURS tested on 336 clips. Tense sounds remain without a source. See `spikes/ear-training-audio`.
