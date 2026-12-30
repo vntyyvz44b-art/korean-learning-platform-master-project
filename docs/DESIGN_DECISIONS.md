@@ -22,3 +22,9 @@ Add new entries. Do not rewrite old ones; mark them superseded.
 | 16 | 2026-12-30 | Ear training is short and finite (about 400 min), 2–4 voices first | L2: plateau; extra voices gave beginners no benefit | Learner's own data differ |
 | 17 | 2026-12-30 | Conversation practice is goal-oriented | L11 | – |
 | 18 | 2026-12-30 | Bands 1–2 must cover official levels 1–2; enforced by script. First draft placed several items too late and was corrected | K1b | Reviewer advises otherwise |
+| 19 | 2026-12-30 | Supersedes the reviewer requirement behind 14: lessons are built from attested dictionary sentences, with status per line. 14's ban on AI setting `reviewed` stands | The learner has no reviewer | A Korean speaker becomes available |
+| 20 | 2026-12-30 | No spending. No paid voices, AI or hosting | Learner's decision | Learner changes it |
+| 21 | 2026-12-30 | Phone and tablet first, touch-sized controls | Learner's devices | – |
+| 22 | 2026-12-30 | Korean World is original pixel art with an openly licensed pixel Hangul font. Lesson text keeps a normal, readable font | Learner's preference; small pixel Hangul is hard to read | Learner testing |
+| 23 | 2026-12-30 | Dictionary data and units built from it are CC BY-SA 2.0 KR, kept apart from app code. Dictionary audio is not used | Licence; institute's reported reply (T11) | Written permission |
+| 24 | 2026-12-30 | Verify conjugation and sound rules against the dictionary's inflected forms | Authoritative and large | – |

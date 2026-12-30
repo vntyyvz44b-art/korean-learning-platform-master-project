@@ -40,7 +40,7 @@ Status: first pass complete, 2026-12-30. **Not finished:** see "Limits".
 - **Texting Korean as its own genre.** Dropped spacing, ㅋㅋ, ㅠㅠ, 넘, -당, 반말. Needed for idol messages.
 - **Real people.** An app cannot supply unpredictable human conversation. Prepare for it, with tutor-ready summaries of recurring errors.
 - **Graduation.** Success means a shrinking share of time inside the app.
-- **Review by a native speaker.** The largest risk to accuracy. AI-written Korean checked only by AI is not "reviewed".
+- **Review by a native speaker.** The largest risk to accuracy. AI-written Korean checked only by AI is not "reviewed". **Update:** no reviewer is available, so lessons are built from attested dictionary sentences instead.
 
 ## Where the brief is changed
 
@@ -56,7 +56,7 @@ Status: first pass complete, 2026-12-30. **Not finished:** see "Limits".
 ## Limits
 
 - Key sources were read directly after access was opened. About half the papers are still known only from summaries. TOPIK's site loaded but was not mined.
-- No competitor app was used hands-on. "Plumi world" could not be identified.
+- No competitor app was used hands-on. "Plumi world" could not be identified; the learner confirmed they mean a pixel video-game style.
 - Learner forums and Korean teacher communities were barely covered.
 - The Kiwi test used 46 sentences written by the AI developer.
 - Interleaving, motivation, fossilisation and mastery learning need their own searches.

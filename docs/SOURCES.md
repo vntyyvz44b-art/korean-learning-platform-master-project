@@ -73,6 +73,8 @@ Several sites were blocked at first and opened partway through the session. Key 
 | T8 | [WebKit storage policy](https://webkit.org/?p=14403), [web.dev](https://web.dev/articles/storage-for-the-web) | Safari's 7-day storage cap; installed web apps exempt | B |
 | T9 | [Zeroth-Korean](https://www.openslr.org/40), CC BY 4.0 | Openly licensed multi-speaker read speech | B |
 | T10 | 한국어기초사전 [copyright page](https://krdict.korean.go.kr/kor/kboardPolicy/copyRightTermsInfo) | Text: CC BY-SA 2.0 KR, commercial use allowed. **Audio, images and video are licensed separately, file by file.** Full download and API offered. | **A** |
+| T11 | [krdict mirror](https://github.com/spellcheck-ko/korean-dict-nikl-krdict), 2019-08-02 export; text used for our example pool | Its README reports the institute saying (July 2019) that the audio may not be redistributed. A second-hand report, treated as binding | A |
+| T12 | [MeloTTS-Korean](https://huggingface.co/myshell-ai/MeloTTS-Korean), MIT; [Galmuri pixel font](https://github.com/quiple/galmuri), OFL 1.1 | Free voice and pixel Hangul font candidates. Neither tried; the voice appears to be a single speaker | B |
 
 ## Products
 

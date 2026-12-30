@@ -5,7 +5,9 @@ Long-term project for one learner. Start with `docs/SESSION_HANDOVER.md`, then `
 ## Rules
 - Educational value and accuracy outrank speed and feature count. No placeholder features presented as working.
 - Never invent sources. Every claim has an ID and access grade in `docs/SOURCES.md` (A read, B summary only, C unchecked).
-- Never mark Korean content `reviewed`; only a qualified person can (`docs/CONTENT_STANDARDS.md`).
+- No Korean speaker reviews this project. Build from attested sentences and cite the entry; never mark content `reviewed` (`docs/CONTENT_STANDARDS.md`).
+- Nothing may cost the learner money: free tools, voices and hosting only.
+- Design for phone and tablet, touch first. Korean World is original pixel art.
 - Multiple choice cannot prove mastery. Skill channels never share credit (`docs/LEARNER_MODEL.md`).
 - Do not treat Kiwi or an AI as the judge of learner answers (`docs/ARCHITECTURE.md`).
 - No secrets in client code. No copied textbook or media content. No personal details about the learner in the repository.
@@ -14,6 +16,8 @@ Long-term project for one learner. Start with `docs/SESSION_HANDOVER.md`, then `
 
 ## Commands
 - `python3 tools/check_curriculum.py`
+- `python tools/check_units.py` (needs `pyyaml kiwipiepy==0.26.0`)
+- `python tools/build_corpus.py <krdict xml folder> <out folder>` rebuilds the example pool (also needs `defusedxml`)
 
 ## End of session
 Update `CHANGELOG.md`, `KNOWN_ISSUES.md` and `SESSION_HANDOVER.md`, then commit.

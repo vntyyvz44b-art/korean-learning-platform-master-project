@@ -1,28 +1,25 @@
 # Session handover
 
-Last updated 2026-12-30, end of session 1.
+Last updated 2026-12-30, session 1, second part.
 
 ## Done
-- Phase 0 research, first pass, and draft educational design (Phase 1).
-- Kiwi answer-checking experiment, run and saved.
-- `tools/check_curriculum.py` passes on 77 concepts and 90 official items; confirmed to catch unknown links, band-order faults, loops and missing coverage.
-- Official graded lists in `data/reference`.
+- Phase 0 research, first pass, and educational design drafts.
+- Learner's answers recorded: no reviewer, no spending, phone and tablet, pixel-game style for Korean World.
+- Dictionary example pool built: 220,849 examples; 1,480 use only level 1 vocabulary and 5,329 more only up to level 2 (`data/reference/krdict`). Levels cover words, not grammar.
+- Band 1 split into 12 units (`UNIT_PLAN.md`). Units 1 and 4 written in full (`content/units`).
+- `check_curriculum.py` and `check_units.py` both report 0 problems and catch deliberately added faults.
 
 ## Not done
 - No application code. This is deliberate.
-- Full reading of ★ and grade B sources in `SOURCES.md`.
-- Review of any Korean by a Korean speaker.
-- Hands-on look at competitor apps; learner and teacher forums.
-
-## Decisions that matter most
-Separate skill channels, event history, capped reviews, "I can't tell" as an answer result, thin slice before breadth. See `DESIGN_DECISIONS.md`.
+- See `KNOWN_ISSUES.md`, above all numbers 1, 2 and 6.
 
 ## Waiting on the learner
-Repository location; whether a Korean speaker can review; budget for audio and AI; devices used; what "Plumi world" is.
+- A GitHub repository to push to.
+- Their opinion of the two sample units.
 
 ## Next steps, in order
-1. Read the 2020 official notice (K1c) properly; use its achievement standards for can-do statements.
-2. Divide band 1 into units, using the standard's vocabulary.
-3. Choose a spoken-frequency source and an audio source.
-4. Write two complete sample units and the placement item plan.
-5. Get those reviewed by a Korean speaker, then begin Phase 2.
+1. Push to GitHub.
+2. Read the 2020 official notice (K1c); use its achievement standards for can-do statements.
+3. Test free audio: Zeroth-Korean recordings, MeloTTS-Korean, device voices. Choose a spoken-frequency source.
+4. Write the placement item plan.
+5. Begin Phase 2, foundation, for phone and tablet.

@@ -1,6 +1,6 @@
 # Curriculum map
 
-Status: draft for review by a qualified Korean teacher. Checked for broken links and loops by `tools/check_curriculum.py`.
+Status: draft, matched to the official standard; no Korean teacher has reviewed it. Units are in `UNIT_PLAN.md`. Checked for broken links and loops by `tools/check_curriculum.py`.
 
 ## Bands
 

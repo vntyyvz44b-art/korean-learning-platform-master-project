@@ -20,7 +20,7 @@
 4. Korean-first, never prematurely Korean-only.
 5. No guilt: no lost streaks, no overdue counts.
 6. Core learning works offline and without paid AI.
-7. Limits are stated in the interface: "not sure", "machine-generated", "not yet reviewed".
+7. Limits are stated in the interface: "not sure", "machine-generated", "not checked by a Korean speaker".
 8. The learner owns the data: export, backup, delete.
 
 ## Not goals

@@ -1,0 +1,83 @@
+id: u04
+title: Order at a café
+can_do: I can order drinks and food, answer a simple question, and pay.
+concepts: [g12, g13, g14, g19, s06]
+extra_words: [아이스, 생강, 시럽, 설탕, 조각, 주문, 계산하다]
+names: []
+situation: You are at the counter. Staff speak politely to customers and use -(으)시-. You answer in ordinary 해요체.
+
+dialogue:
+  - {who: 직원, ko: "어서 오세요.", en: "Welcome.", status: attested, src: 76703}
+  - {who: 직원, ko: "주문하시겠어요?", en: "Would you like to order?", status: attested, src: 70759}
+  - {who: 손님, ko: "아이스 커피 한 잔 주세요.", en: "One iced coffee, please.", status: attested, src: 65995}
+  - {who: 직원, ko: "설탕 시럽 넣어 드릴까요?", en: "Shall I add sugar syrup?", status: attested, src: 65995}
+  - {who: 손님, ko: "아니요, 괜찮아요.", en: "No, I'm fine.", status: composed, frames: ["아니요, 괜찮아요|아니요[,.] 괜찮"]}
+  - {who: 손님, ko: "케이크 한 조각 주세요.", en: "A slice of cake, please.", status: adapted, src: 24575, change: "케이크 두 조각과 커피 한 잔 주세요 -> one item"}
+  - {who: 직원, ko: "네, 모두 만 이천 원입니다.", en: "That's 12,000 won altogether.", status: adapted, src: 79352, change: "오만 칠천 원 -> 만 이천 원"}
+  - {who: 손님, ko: "카드로 할게요.", en: "I'll pay by card.", status: attested, src: 62498}
+  - {who: 직원, ko: "여기 있습니다.", en: "Here you are.", status: attested, src: 57299}
+  - {who: 직원, ko: "맛있게 드세요.", en: "Enjoy.", status: attested, src: 76549}
+  - {who: 손님, ko: "감사합니다.", en: "Thank you.", status: attested, src: 87651}
+
+more_examples:
+  - {ko: "여기 녹차 한 잔이랑 생강차 한 잔 주세요.", en: "One green tea and one ginger tea here, please.", status: attested, src: 62554}
+  - {ko: "여기 케이크 두 조각과 커피 한 잔 주세요.", en: "Two slices of cake and a coffee here, please.", status: attested, src: 24575}
+  - {ko: "여기 물 한 잔만 주세요.", en: "Just a glass of water here, please.", status: attested, src: 17866}
+  - {ko: "아줌마, 여기 메뉴 좀 주세요.", en: "Could we have the menu? (dated way to call staff)", status: attested, src: 57299, use: recognise-only}
+  - {ko: "드시고 가세요?", en: "For here?", status: pending, reason: "Very common in cafés according to learner sites; needs a stronger source before use."}
+
+explain:
+  - "Order = thing + number + counter + 주세요: 커피 한 잔 주세요."
+  - "Use Korean numbers with counters, and the short forms: 하나 -> 한, 둘 -> 두, 셋 -> 세, 넷 -> 네."
+  - "Prices use the other set: 만 이천 원. 10,000 is 만, not 일만, in everyday prices."
+  - "하고, (이)랑 and 와/과 all mean 'and' between nouns. 하고 and (이)랑 are more common in speech."
+  - "주문하시겠어요? has -(으)시- because staff are speaking about you. Do not copy it when speaking about yourself."
+  - "카드로 할게요 is a fixed phrase for now. -(으)ㄹ게요 is taught later."
+sound:
+  - {write: 있습니다, say: 읻씀니다, note: "ㅂ sounds like ㅁ before ㄴ"}
+  - {write: 감사합니다, say: 감사함니다, note: "same change"}
+  - {write: 괜찮아요, say: 괜차나요, note: "ㅎ disappears and ㄴ links"}
+
+exercises:
+  - id: u04-e1
+    type: produce
+    silent: true
+    prompt: "Order one iced coffee."
+    accept: "(저기요)?(여기)?아이스커피(를)?(한잔|하나)?(만|좀)?(주세요|주시겠어요|부탁해요|부탁합니다|부탁드려요|부탁드립니다)"
+    ok: ["아이스 커피 한 잔 주세요.", "아이스 커피 하나 주세요", "저기요, 아이스 커피 한 잔만 주세요!", "아이스 커피 주세요."]
+    bad: ["아이스 커피 일 잔 주세요.", "아이스 커피 하나 잔 주세요.", "아이스 커피 한 잔 줘."]
+    errors:
+      - {match: "일잔", cause: word choice, hint: "Which set of numbers goes with 잔?"}
+      - {match: "하나잔", cause: conjugation, hint: "하나 gets shorter before a counter."}
+      - {match: "줘$", cause: register, hint: "Correct Korean, but too casual for café staff."}
+  - id: u04-e2
+    type: produce
+    silent: true
+    prompt: "Order two coffees and one juice, in either order."
+    accept: "(여기)?(커피(두잔|둘|두개)(하고|이랑|랑|과|와)?주스(한잔|하나|한개)|주스(한잔|하나|한개)(하고|이랑|랑|과|와)?커피(두잔|둘|두개))(좀)?주세요"
+    ok: ["커피 두 잔하고 주스 한 잔 주세요.", "주스 하나랑 커피 두 잔 주세요.", "커피 두 잔, 주스 한 잔 주세요."]
+    bad: ["커피 이 잔하고 주스 일 잔 주세요.", "커피 두 잔 주세요."]
+  - id: u04-e3
+    type: listen
+    silent: false
+    prompt: "How much is it? Type the number."
+    script: ["네, 모두 만 이천 원입니다."]
+    accept: "12000(원)?"
+    ok: ["12,000", "12000원"]
+    bad: ["2000", "1200"]
+  - id: u04-e4
+    type: respond
+    silent: true
+    prompt: "Staff ask: 설탕 시럽 넣어 드릴까요? You want it."
+    accept: "네(주세요|넣어주세요|좋아요|감사합니다|부탁해요|부탁합니다|부탁드려요|부탁드립니다)?"
+    ok: ["네, 넣어 주세요.", "네.", "네, 감사합니다."]
+    bad: ["네, 넣어 드릴게요.", "아니요, 괜찮아요."]
+    note: "넣어 드릴게요 would mean you will do it for them."
+
+task:
+  prompt: "Korean World, café scene. You have 15,000 won and a friend who wants something without coffee. Read the menu, order for both of you, and pay."
+  checklist: ["order fits the budget", "friend's drink has no coffee", "counters used", "answered the staff's question", "paid"]
+  model_note: "Success is getting the right order. Language feedback comes after the scene, not during it."
+
+retest:
+  - {prompt: "At a restaurant, order three waters.", accept: "(저기요)?(여기)?물(세잔|세개|셋)(만|좀)?주세요", ok: ["여기 물 세 잔 주세요.", "물 세 잔만 주세요."], bad: ["물 삼 잔 주세요.", "물 셋 잔 주세요."]}
