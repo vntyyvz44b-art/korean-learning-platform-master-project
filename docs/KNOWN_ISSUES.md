@@ -5,7 +5,7 @@
 3. The example pool dates from August 2019 and contains a few typos and dated expressions.
 4. About half the research papers are known only from summaries (grade B). The 2020 official notice (K1c) was only skimmed.
 5. Competitors not used hands-on; several entries are background knowledge.
-6. No audio source chosen or tested, so the listening exercises in units 1 and 4 cannot run yet. No spoken-frequency source chosen; the standard gives levels, not frequency.
+6. Lesson voices are chosen but their naturalness is unjudged, and speech recognisers cannot judge it. No real recordings yet, so ear training has no audio. No spoken-frequency source chosen; the standard gives levels, not frequency.
 7. Only units 1 and 4 are written. The other ten are titles and concept lists.
 8. Answer patterns in the sample units were tested on 47 answers written by their author. Real answers will show gaps.
 9. The repository is public. Keep learner data, recordings and personal details out of it.

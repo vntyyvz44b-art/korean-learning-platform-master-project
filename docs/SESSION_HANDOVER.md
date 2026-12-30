@@ -7,6 +7,7 @@ Last updated 2026-12-30, session 1, second part.
 - Learner's answers recorded: no reviewer, no spending, phone and tablet, pixel-game style for Korean World.
 - Dictionary example pool built: 220,849 examples; 1,480 use only level 1 vocabulary and 5,329 more only up to level 2 (`data/reference/krdict`). Levels cover words, not grammar.
 - Band 1 split into 12 units (`UNIT_PLAN.md`). Units 1 and 4 written in full (`content/units`).
+- Free voices tested; Supertonic 3 chosen for lesson lines (`spikes/free-voices`).
 - `check_curriculum.py` and `check_units.py` both report 0 problems and catch deliberately added faults.
 
 ## Not done
@@ -15,9 +16,10 @@ Last updated 2026-12-30, session 1, second part.
 
 ## Waiting on the learner
 - Their opinion of the two sample units.
+- Which sample voices are clear and pleasant.
 
 ## Next steps, in order
 1. Read the 2020 official notice (K1c); use its achievement standards for can-do statements.
-2. Test free audio: Zeroth-Korean recordings, MeloTTS-Korean, device voices. Choose a spoken-frequency source.
+2. Find real recordings for ear training (Zeroth-Korean first; its sites need allowing). Choose a spoken-frequency source.
 3. Write the placement item plan.
 4. Begin Phase 2, foundation, for phone and tablet.

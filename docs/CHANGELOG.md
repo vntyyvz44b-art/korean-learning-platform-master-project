@@ -14,3 +14,6 @@
 - `docs/UNIT_PLAN.md`: 12 units covering every band 1 concept once.
 - Units 1 and 4: 18 attested, 5 adapted, 4 composed and 1 withheld line; 9 answer patterns tested on 47 answers.
 - `python tools/check_units.py`: 0 problems. Injected faults (changed quotation, wrong conjugation, over-permissive answer, missing concept) were all caught.
+
+## 2026-12-30: free voice test
+- Ten Supertonic 3 voices tested on 88 clips each with two recognisers. Method, numbers and limits in `spikes/free-voices`.

@@ -54,7 +54,7 @@ Open writing uses steps 3 and 5, plus 6 if available. The five labels (incorrect
 
 ## Open questions
 
-- Audio, free sources only. Candidates: Zeroth-Korean recordings (T9) for real voices; MeloTTS-Korean (T12) or the device's own Korean voice for lesson lines. None tested yet. Ear training needs 2–4 real voices.
+- Audio, free sources only. Lesson lines: Supertonic 3 (T13), made in advance, checked clip by clip and labelled as computer voices (`spikes/free-voices`). Ear training still needs 2–4 real voices; Zeroth-Korean (T9) is an untested candidate.
 - A spoken-Korean frequency source with a clear licence.
 - 한국어기초사전 text is CC BY-SA 2.0 KR, so derived content must carry the same licence. Kept in a separate package. Its audio is not used (T11).
 - ts-fsrs major version, 5.x or 6.x, chosen at Phase 3.
