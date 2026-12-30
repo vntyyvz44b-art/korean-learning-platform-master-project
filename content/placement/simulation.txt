@@ -1,0 +1,22 @@
+40 patterns, 2000 learners per row
+method                            learner   questions (90th pct)  gap called known  gap only likely  known called gap  not reached
+everything, one question          new       40 (40)               5%                0%               -                 0%
+everything, one question          studied   40 (40)               5%                0%               10%               0%
+everything, one question          patchy    40 (40)               5%                0%               10%               0%
+everything, one question          finished  40 (40)               -                 -                10%               0%
+everything, retry misses          new       78 (80)               10%               0%               -                 0%
+everything, retry misses          studied   60 (69)               10%               0%               1%                0%
+everything, retry misses          patchy    61 (65)               10%               0%               1%                0%
+everything, retry misses          finished  44 (47)               -                 -                1%                0%
+everything, best of three         new       84 (86)               1%                0%               -                 0%
+everything, best of three         studied   86 (89)               1%                0%               3%                0%
+everything, best of three         patchy    85 (88)               1%                0%               3%                0%
+everything, best of three         finished  87 (90)               -                 -                3%                0%
+adaptive from unit 5, retry missesnew       39 (44)               5%                6%               -                 44%
+adaptive from unit 5, retry missesstudied   35 (44)               5%                6%               1%                22%
+adaptive from unit 5, retry missespatchy    41 (51)               6%                18%              1%                14%
+adaptive from unit 5, retry missesfinished  34 (36)               -                 -                1%                0%
+
+Words: 95% margin when n words are sampled from a level (known share 70%)
+level 1: 10 words ±28 points, 20 words ±20 points, 30 words ±16 points, 40 words ±14 points, 60 words ±11 points
+level 2: 10 words ±28 points, 20 words ±20 points, 30 words ±16 points, 40 words ±14 points, 60 words ±11 points

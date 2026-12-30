@@ -37,6 +37,13 @@ for no, (level, form) in standard.items():
 for no in covered.keys() - standard.keys():
     problems.append(f"unknown standard item {no}")
 
+with open(root / "content/placement/blueprint.csv", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+asked = [r["concept"] for r in rows]
+problems += [f"placement: {c} missing" for c in nodes if c not in asked]
+problems += [f"placement: {c} unknown or repeated" for c in set(asked) if c not in nodes or asked.count(c) > 1]
+problems += [f"placement: {r['concept']} incomplete" for r in rows if r["sitting"] not in "23456" or not all(r.values())]
+
 done, active = set(), set()
 def visit(c, path):
     if c in active:

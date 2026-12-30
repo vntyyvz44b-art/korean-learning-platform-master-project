@@ -29,3 +29,5 @@ Add new entries. Do not rewrite old ones; mark them superseded.
 | 23 | 2026-12-30 | Dictionary data and units built from it are CC BY-SA 2.0 KR, kept apart from app code. Dictionary audio is not used | Licence; institute's reported reply (T11) | Written permission |
 | 24 | 2026-12-30 | Verify conjugation and sound rules against the dictionary's inflected forms | Authoritative and large | – |
 | 25 | 2026-12-30 | Lesson lines use Supertonic 3 voices, generated in advance, each clip checked by two recognisers, labelled as computer voices. Never used for 개/깨 or 달/탈/딸 type ear training | Free; most lines recognised; confusable sounds not proven (T13) | Learner finds them unclear; real recordings become available |
+| 26 | 2026-12-30 | Placement marks inferred patterns *likely*, never known, and checks them in early practice | Simulation: inference hid about 18% of an uneven learner's gaps | Real results show inference is safe |
+| 27 | 2026-12-30 | Hallym syllable set not used; its creator will not be contacted | Learner's decision; licence asks for notice before use | Learner changes it |

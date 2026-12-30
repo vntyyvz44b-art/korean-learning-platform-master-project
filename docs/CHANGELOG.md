@@ -20,3 +20,8 @@
 
 ## 2026-12-30: search for ear-training recordings
 - Seven sources assessed, FLEURS tested on 336 clips. Tense sounds remain without a source. See `spikes/ear-training-audio`.
+
+## 2026-12-30: placement plan
+- `docs/PLACEMENT_PLAN.md`, one planned question type for all 77 concepts, and `tools/simulate_placement.py` (results in `content/placement/simulation.txt`).
+- `check_curriculum.py` now also checks that placement covers every concept once.
+- OSF and Hallym recordings ruled out for ear training.

@@ -1,0 +1,78 @@
+concept,sitting,task,asks,watch_for
+s01,4,read aloud or type,Read 12 syllable blocks; type 6 from picture prompts,similar letters swapped
+s02,4,choose same sound,Which two written syllables end in the same sound?,final ㅅ/ㅌ/ㅈ treated as different
+s03,5,hear and choose,"Real word; choose its first sound among plain, aspirated, tense",waits for real recordings of tense sounds
+s04,5,hear and choose,Real word; choose ㅓ/ㅗ or ㅡ/ㅜ,ㅓ heard as ㅗ
+s05,5,dictation,Type a short phrase with linking,"writes the sound, not the spelling"
+s06,5,dictation,Type a short phrase with ㅂ/ㄱ before ㄴ/ㅁ,writes 함니다
+s07,5,dictation,Type a phrase with a tensed consonant,writes 학꾜
+s08,5,dictation,Type a phrase with weakened ㅎ or aspiration,writes 조아요
+s09,5,dictation,Type a phrase with ㄴ+ㄹ,writes 실라
+g01,2,type sentence,"Say what someone or something is, one noun ending in a vowel and one in a consonant",이에요/예요 swapped
+g02,2,fill in context,Two-line dialogue that contrasts two people,이/가 where a contrast is meant
+g03,2,fill in context,"Answer to a ""who?"" or ""which one?"" question",은/는 in the answer
+g04,2,type sentence,Correct a wrong assumption about yourself,을 아니에요; 안 이에요
+g05,2,type sentence,Say you do or do not have something,이다 used for possession
+g06,2,change form,Three regular verbs into 해요 style,아/어 choice
+g07,2,type sentence,"Say what you eat, read or buy",particle after consonant or vowel
+g08,2,type sentence,"Say you like something, two ways",를 좋아요
+g09,2,type sentence,Say where something is or when you do it,에서 for existence
+g10,2,type sentence,Say where you do an activity,에 for action place
+g11,2,type sentence,"Say you do not do something, with a 하다 noun-verb",안 공부해요
+g12,2,type sentence,Read a time and a count of things,number sets swapped
+g13,2,type sentence,Ask someone politely to do something,-(으) after consonant
+g14,2,type sentence,Order two different things,"number before the noun, wrong number set"
+g15,2,change form,"Tell what you did, one 하다 verb and one vowel contraction",았/었 choice
+g16,2,change form,"One each: ㅂ, ㄷ, ㅡ, 르 verbs","regular endings: 덥어요, 듣어요"
+g17,2,type sentence,Say what you want to do,주고 싶다 / 원하다
+g18,2,type sentence,Say your plan for tomorrow,present form only
+g19,2,type sentence,Say who you went with,와/과 after wrong ending
+g20,2,fill in context,"""Me too"" and ""only this""",adding 도 after 를
+g21,2,type sentence,Give opening hours from a sign,에서 for starting time
+g22,2,type sentence,Say how you travel,로/으로 after ㄹ
+g23,2,type sentence,Say who you gave something to,에 for a person
+g24,2,type sentence,Say whose thing this is,"저의/제, 나의/내"
+g25,2,type sentence,Compare two prices,보다 on the wrong noun
+g26,2,type sentence,Say you were unable to go,안 for inability
+g27,2,type sentence,Say what you can do in a language,못 할 수 있다
+g28,2,join sentences,Two actions in a row,tense marked twice
+g29,2,join sentences,Good but expensive,그렇지만 used inside the sentence
+g30,2,join sentences,Give the reason you were late,-았어서
+g31,2,join sentences,Reason followed by a suggestion,-아서 before a suggestion
+g32,2,type sentence,Say why you are going to a shop,-(으)러 without a movement verb
+g33,2,type sentence,Describe a person's action in a picture now,있다 with wrong form
+g34,2,type sentence,Say what you must do by tomorrow,-고 싶다 for obligation
+g35,2,type sentence,Suggest doing something together,statement in place of suggestion
+g36,2,choose and explain,What does the waiter's 주문하시겠어요? do?,read as plain future
+g37,2,join sentences,Before and after eating,past form before 전에
+g38,3,rewrite,"Same sentence, now about a grandparent",honouring yourself
+g39,3,rewrite,해요 sentence into an announcement,습니다 after a vowel
+g40,3,read a message,"Who is this written to, and what do they want?",missing dropped particles
+g41,3,rewrite,Polite message into one for a close friend,requests left polite
+g42,3,join sentences,If it rains tomorrow,때 for if
+g43,3,reply,Set the scene before a request,-지만 for background
+g44,3,join sentences,"Turn two sentences into ""the person who...""",tense of modifier
+g45,3,type sentence,Say what your hobby is,verb left unchanged before 이에요
+g46,3,type sentence,Say you have tried a food,past only
+g47,3,reply,Offer to do something now,-(으)ㄹ 거예요 for an offer
+g48,3,reply,React to news a friend just told you,plain statement
+g49,3,type sentence,Ask someone to take your photo,주다 left out
+g50,3,type sentence,Ask if you may sit here,can for may
+g51,3,join sentences,When I was at school,-(으)면 for when
+g52,3,join sentences,Listening to music while studying,-고 for at the same time
+g53,3,join sentences,Written reason in a notice,spoken-only form
+g54,3,type sentence,Say what you decided,simple past
+g55,3,reply,Give a soft opinion about a film,modifier tense
+g56,3,describe,A window that is open,고 있다 for a state
+g57,3,type sentence,How long since you began Korean,동안 for since
+g58,3,join sentences,Speak loudly so that everyone hears,-(으)려고 for so that
+g59,3,read a message,"Is the writer certain, leaning or forced?",reads as firm plan
+g60,3,type sentence,Name two options,하고 for or
+g61,3,fill in context,"Every day, only this, like a singer",밖에 without a negative
+g62,3,read and choose,Who gave to whom?,giver and receiver swapped
+g63,3,read a notice,What must you not do or bring?,misses the instruction
+c01,3,read a message,What feeling does the friend show?,reads ㅠㅠ as anger
+t01,6,speak,Introduce yourself for 30 seconds,counts toward speaking only
+t02,5,listen and act,Hear a café exchange; what was ordered and what did it cost?,counts toward listening only
+t03,6,speak,Tell what you did yesterday from four pictures,counts toward speaking only
+t04,3,write,Reply to a friend's plan in two or three messages,counts toward writing only

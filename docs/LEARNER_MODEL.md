@@ -55,25 +55,11 @@ Spacing is reported but does not fail an answer. An error becomes a **pattern** 
 
 ## 6. Placement
 
-Several sittings of 5–12 minutes, any order, resumable. The app is usable after sitting 1.
+Short sittings covering history, words, patterns, sentences, reading, listening and speaking. Full design in `PLACEMENT_PLAN.md`; questions in `content/placement/blueprint.csv`.
 
-| Sitting | Covers | Needs |
-|---|---|---|
-| 0. Background | Books and chapters done, Anki import. Sets starting difficulty only | – |
-| 1. Core | Vocabulary recognition and recall, typed; particles; conjugation | Silent |
-| 2. Sentences | Building, transforming and judging sentences; politeness; short writing | Silent |
-| 3. Reading | Hangul speed; short texts, with known-word check | Silent |
-| 4. Listening | Sound contrasts, dictation, short dialogues | Sound |
-| 5. Speaking | Reading aloud, sentence repetition, picture description, quick replies | Microphone |
-
-All 18 areas in the brief are covered here. Translation is used only where a wrong answer needs explaining.
-
-- **Adaptive:** begin just below the estimate; move up or down by results; on failure, step to the prerequisite. Stop a strand when certain or at its limit.
-- **Method:** simple rules over the concept graph. Statistical test models need data from many learners, which a single-user app lacks.
-- **"I don't know" is always offered,** and counts as better information than a guess.
-- **Speaking** gives a recording, a checklist and an elicited-repetition count. No pronunciation score.
-- **Result:** a band for each skill with a confidence label (low, medium, high), missing prerequisites, recognition-versus-production gaps, and the first three priorities.
-- **Testing out:** any concept can be challenged with about five† unseen production items.
+- Simple rules over the concept graph, not a statistical test model, which would need data from many learners.
+- Each skill gets its own result and confidence label. No overall score.
+- **Testing out:** any concept can be challenged later with about five† unseen production items.
 
 ## 7. Daily planning
 

@@ -8,8 +8,8 @@
 | Source | Speakers | Licence | Verdict |
 |---|---|---|---|
 | FLEURS Korean (Google), 2,915 clips | Not identified; women and men labelled | CC BY 4.0 | **Usable, incomplete.** Downloaded in part and tested |
-| OSF project 6WYHR | 15 (search summary) | CC BY 4.0 (search summary) | **Best lead, unconfirmed.** Site refuses automated access. Summaries disagree on whether this DOI holds plosives or vowel nasalisation data |
-| Hallym Univ. monosyllable set, 726 syllables, [card](https://huggingface.co/datasets/K-University-AIED/korean_monosyllabic_speech) | 2 | CC BY-NC-ND 4.0; creator asks to be told the purpose **before** use | Good shape. Audio not downloaded. Clips must stay unaltered |
+| OSF project 6WYHR | Not checked | Not checked on the page | **Not suitable.** The learner opened the page: vowel nasalisation data with a `wav` folder, not plosives |
+| Hallym Univ. monosyllable set, 726 syllables, [card](https://huggingface.co/datasets/K-University-AIED/korean_monosyllabic_speech) | 2 | CC BY-NC-ND 4.0; creator asks to be told the purpose **before** use | **Not used.** Learner chose not to contact the creator. Audio never downloaded |
 | Wikimedia Commons / Lingua Libre words | Unknown | Per file, usually CC BY-SA | Rate limited here; not checked |
 | Zeroth-Korean | 105 in training part (search summary) | CC BY 4.0 | Sentences; same method could apply; not checked |
 | Common Voice Korean 25.0 | 200 (search summary) | CC0, but terms bar re-hosting | Unsuitable for an app |
