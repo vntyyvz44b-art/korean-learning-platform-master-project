@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Korean pattern check</title>
+<meta name="claude:search" content="A short adaptive Korean grammar test. A person types answers in Hangul one question at a time, then sees which beginner patterns they can use, which are gaps, and can flag any result they disagree with. Bold yellow, white and blue page. Also called a placement test or level check.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14130f);--ink:light-dark(#17171c,#f6f0df);--field:light-dark(#ffc933,#3d2f00);--blue:light-dark(#1c3fd0,#a9b8ff);--on:light-dark(#fff,#14130f);--red:light-dark(#b81f1f,#ff9c8f);--soft:light-dark(#f1efe8,#24221b);--line:light-dark(#8a8778,#7d7865)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Gothic A1","Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+.band{padding:clamp(24px,5vw,56px) max(5vw,18px)}.band>*{max-width:760px;margin-inline:auto}
+.field{background:var(--field)}
+h1,h2,h3,p{margin:0 0 .6em}h1{font-size:clamp(32px,7vw,50px);line-height:1.08;font-weight:800}h2{font-size:clamp(23px,4.6vw,30px);line-height:1.25;font-weight:800}h3{font-size:18px}
+#q-ask{font-size:clamp(23px,5vw,34px);line-height:1.35;font-weight:800;margin:0}
+#q-line{font-size:clamp(22px,5vw,32px);margin:.6em 0 0}
+button{font-family:inherit;font-weight:600;font-size:17px;line-height:1.3;min-height:48px;padding:10px 20px;border-radius:10px;border:2px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+button.main{background:var(--blue);color:var(--on)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button.plain{border-color:transparent;padding-inline:8px;text-decoration:underline;text-underline-offset:4px}
+.field button.plain{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,textarea{width:100%;font-family:inherit;font-size:clamp(21px,5vw,27px);line-height:1.4;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:12px 14px}
+textarea{font-size:16px;min-height:76px;margin-top:8px}
+label{display:block;font-weight:600;margin-bottom:8px}
+form .row{margin-top:16px}#hint{color:var(--red);font-weight:600;min-height:1.6em;margin:8px 0 0}
+#words dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;margin:12px 0 0}dt{font-weight:800}dd{margin:0}
+.meta{font-size:15px;margin:0 auto 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.unit{padding:16px 0;border-top:1px solid var(--line)}.unit h3{margin:0 0 8px}
+ul{list-style:none;margin:0;padding:0}.unit li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:12px;padding:5px 0}
+.st{font-weight:800}.gap .st,.k-wrong .st{color:var(--red)}.known .st,.k-right .st,.k-near .st{color:var(--blue)}.new{opacity:.75}
+ol{margin:0;padding-left:1.4em}ol li{padding:6px 0;font-size:19px}
+.ans{background:var(--soft);border-radius:12px;padding:16px 18px;margin:12px 0}.ans p{margin:0 0 6px}.ko{font-size:20px}
+.ans button{min-height:44px;font-size:15px;padding:8px 14px}button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+summary{cursor:pointer;font-weight:800;font-size:19px;padding:12px 0;min-height:48px}
+small,.small{font-size:15px}
+</style></head><body>
+<main id="start"><div class="band field"><h1>Which Korean patterns can you use?</h1>
+<p>Type short answers in Korean. The questions get easier or harder as you go, so it takes about 12 to 40 of them.</p>
+<div class="row"><button class="main" id="begin">Start</button><button class="plain" id="last" hidden>See my last result</button></div>
+<p class="small" id="found" role="status" style="margin-top:14px"></p></div>
+<div class="band"><h2>Before you begin</h2>
+<p>If you don't know, say so. It gives a better result than a guess.</p>
+<p>You'll see what was right at the end, not after each question.</p>
+<p>Stop whenever you like. Your place is saved.</p>
+<p>This is a trial. The questions were written with AI and checked against dictionary examples, but no Korean speaker has checked them. If a result looks wrong, you can say so at the end.</p>
+<p class="small">Your answers are saved in this private page. Claude can read them when you ask it to look at your results.</p></div></main>
+
+<main id="quiz" hidden><div class="band field"><p class="meta"><span id="count"></span><span id="saved" role="status"></span></p>
+<p id="q-ask"></p><p id="q-line" lang="ko"></p></div>
+<div class="band"><form id="form" autocomplete="off"><label for="answer" id="lab">Your answer in Korean</label>
+<input id="answer" lang="ko" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+<p id="hint" role="alert"></p>
+<div class="row"><button class="main">Next</button><button type="button" id="dk">I don't know</button></div></form>
+<div id="words" style="margin-top:18px"><button class="plain" id="show" aria-expanded="false">Show useful words</button><dl id="dl" hidden></dl></div>
+<p style="margin-top:26px"><button class="plain" id="back">Go back one question</button></p></div></main>
+
+<main id="done" hidden><div class="band field"><h1 id="headline"></h1><p id="sum"></p><div id="first"></div></div>
+<div class="band"><h2>Every pattern</h2><p class="small"><b>Known</b> means you produced it correctly once here. <b>Likely</b> means something harder that needs it was right, so it still needs a check. <b>Unclear</b> means your answers may be fine but didn't show the pattern.</p><div id="units"></div>
+<p class="small">Respect for elders, formal announcements and casual speech come in a later part.</p></div>
+<div class="band"><h2>Your answers</h2><p>Disagree with anything? Tap the button and add a note if you like.</p><div id="review"></div>
+<details id="okbox"><summary>Answers marked right</summary><div id="oklist"></div></details></div>
+<div class="band"><div class="row"><button id="copy">Copy my results</button><button id="again">Take it again</button></div>
+<p id="note" role="status" class="small" style="margin-top:12px"></p>
+<div id="sure" hidden><p>This starts a new test. Your last result is kept.</p><div class="row"><button class="main" id="yes">Start a new test</button><button id="no">Cancel</button></div></div></div></main>
+
+<script src="engine.js"></script>
+<script>{
+const $ = i => document.getElementById(i), KEY = "korean-pattern-check";
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const CAUSE = { particle: "the particle", conjugation: "the form of the word", spelling: "spelling", "word choice": "the choice of word", "word order": "word order", register: "politeness", "tense/aspect": "the tense" };
+const LABEL = { known: "Known", likely: "Likely", unclear: "Unclear", gap: "Gap", new: "Not reached" };
+let data, st = null, prev = null, db = null, shown = 0, helped = false, view = "start", touched = false, chain = Promise.resolve(), saveT;
+const fresh = () => ({ id: "r" + Date.now(), started: new Date().toISOString(), updated: 0, answers: {}, order: [], flags: {}, finished: false });
+const outcome = () => Engine.run(data, st.answers);
+const byId = id => data.questions.find(q => q.id === id);
+const count = s => Object.keys(s.answers).length;
+const show = v => { view = v; for (const x of ["start", "quiz", "done"]) $(x).hidden = x !== v; };
+const say = t => { $("saved").textContent = t; if (view === "done") $("note").textContent = t; };
+
+function save() {
+  st.updated = Date.now(); touched = true;
+  let local = true; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch { local = false; }
+  if (!db) return say(local ? "Saved on this device" : "Not saved: keep this page open");
+  const copy = JSON.parse(JSON.stringify(st)); say("Saving…");
+  chain = chain.then(() => db.doc("runs/" + copy.id).set(copy)).then(() => say("Saved"), () => say(local ? "Saved on this device only" : "Not saved: keep this page open"));
+}
+function ask(draft = "") {
+  const r = outcome();
+  if (!r.next) { if (!st.finished) { st.finished = true; save(); } return results(); }
+  const q = byId(r.next); st.current = q.id; show("quiz"); helped = false; shown = Date.now();
+  $("count").textContent = `Question ${count(st) + 1}`; $("q-ask").textContent = q.ask;
+  $("q-line").hidden = !q.line; $("q-line").textContent = q.line ? q.line.replace("___", " ____ ") : "";
+  $("lab").textContent = { fill: "Type only the missing part", change: "Type all of them in Korean, in the same order", join: "Type one sentence in Korean" }[q.type] || "Say it in Korean";
+  $("answer").value = draft; $("hint").textContent = ""; $("back").hidden = !st.order.length;
+  $("dl").hidden = true; $("show").hidden = !q.words.length; $("show").setAttribute("aria-expanded", "false"); $("show").textContent = "Show useful words";
+  $("dl").innerHTML = q.words.map(([k, e]) => `<dt lang="ko">${esc(k)}</dt><dd>${esc(e)}</dd>`).join("");
+  $("answer").focus({ preventScroll: true }); scrollTo(0, 0);
+}
+function put(a) {
+  const id = st.current; st.answers[id] = { ...a, ms: Date.now() - shown, words: helped };
+  st.order = st.order.filter(x => x !== id).concat(id); save(); ask();
+}
+function results() {
+  const r = outcome(), all = data.units.flatMap(u => u.concepts), s = g => r.results[g] || "new";
+  const tally = k => all.filter(g => s(g) === k).length, todo = all.filter(g => ["gap", "new"].includes(s(g)));
+  const at = data.units.find(u => u.concepts.includes(todo[0]));
+  $("headline").textContent = at ? `Start with “${at.title}”` : "You can use all of these patterns";
+  const parts = ["known", "likely", "unclear", "gap", "new"].filter(tally).map(k => `${tally(k)} ${LABEL[k].toLowerCase()}`);
+  $("sum").textContent = `Out of ${all.length} beginner patterns: ${parts.join(", ")}.`;
+  $("first").innerHTML = todo.length ? `<h2>Work on these first</h2><ol>${todo.slice(0, 3).map(g => `<li><b>${esc(data.names[g])}</b><br>${esc(data.purpose[g])}</li>`).join("")}</ol>` : "";
+  $("units").innerHTML = data.units.map(u => `<section class="unit"><h3>${esc(u.title)}</h3><ul>${u.concepts.map(g => `<li class="${s(g)}"><span class="st">${LABEL[s(g)]}</span><span>${esc(data.names[g])}</span></li>`).join("")}</ul></section>`).join("");
+  const cards = r.asked.map(id => {
+    const q = byId(id), a = st.answers[id], j = a.dk ? { kind: "dk" } : Engine.judge(q, a.text, data.macros), f = st.flags[id];
+    const verdict = { right: "Right", near: "Right, check the spelling", wrong: `Not right: look at ${CAUSE[j.cause]}`, unsure: "Can't tell: compare it with the example", dk: "You didn't know this one" }[j.kind];
+    const mine = q.type === "fill" && !a.dk ? q.line.replace("___", a.text) : a.text;
+    return { ok: j.kind === "right", html: `<div class="ans k-${j.kind}"><p><b>${esc(q.ask)}</b></p>${a.dk ? "" : `<p>You wrote: <span class="ko" lang="ko">${esc(mine)}</span></p>`}<p>${j.kind === "right" ? "Example" : "Example answer"}: <span class="ko" lang="ko">${esc(q.answer)}</span></p><p class="st">${verdict}</p>
+<button data-flag="${id}" aria-pressed="${!!f}">I disagree</button><div ${f ? "" : "hidden"}><label class="small" for="n-${id}" style="margin:10px 0 0">What looks wrong? (optional)</label><textarea id="n-${id}" data-note="${id}">${esc(f?.note || "")}</textarea></div></div>` };
+  });
+  $("review").innerHTML = cards.filter(c => !c.ok).map(c => c.html).join("") || "<p>Everything you answered was right.</p>";
+  $("oklist").innerHTML = cards.filter(c => c.ok).map(c => c.html).join(""); $("okbox").hidden = !cards.some(c => c.ok);
+  $("sure").hidden = true; $("note").textContent = ""; show("done"); scrollTo(0, 0);
+}
+function report() {
+  const r = outcome();
+  return [`Korean pattern check, ${st.started.slice(0, 10)}`, ...data.units.map(u => `${u.title}: ` + u.concepts.map(g => `${data.names[g]} = ${LABEL[r.results[g] || "new"]}`).join("; ")), "",
+    ...r.asked.map(id => { const a = st.answers[id], f = st.flags[id]; return `${id}: ${a.dk ? "(don't know)" : a.text} [${a.dk ? "gap" : Engine.judge(byId(id), a.text, data.macros).kind}]${f ? " DISAGREE " + (f.note || "") : ""}`; })].join("\n");
+}
+function offer() {                                            // start screen, given what has been saved
+  const going = st && !st.finished && count(st);
+  $("begin").textContent = going ? "Continue" : "Start"; $("last").hidden = !(st?.finished || prev);
+  $("found").textContent = going ? `You have answered ${count(st)} so far.` : "";
+}
+$("begin").onclick = () => { if (!st || st.finished) { prev = st; st = fresh(); } touched = true; ask(); };
+$("last").onclick = () => { if (!st?.finished) st = prev; results(); };
+$("form").onsubmit = e => {
+  e.preventDefault(); const t = $("answer").value.trim();
+  if (!Engine.norm(t)) { $("hint").textContent = "Type your answer in Hangul, or choose “I don't know”."; return $("answer").focus(); }
+  put({ text: t });
+};
+$("answer").onkeydown = e => { if (e.key === "Enter" && (e.isComposing || e.keyCode === 229)) e.preventDefault(); };
+$("answer").oninput = () => { $("hint").textContent = ""; hot(); };
+$("dk").onclick = () => put({ dk: true });
+$("show").onclick = () => { const open = $("dl").hidden; $("dl").hidden = !open; helped ||= open; $("show").setAttribute("aria-expanded", open); $("show").textContent = open ? "Hide words" : "Show useful words"; };
+$("back").onclick = () => { const id = st.order.pop(), a = st.answers[id]; delete st.answers[id]; save(); ask(a.text || ""); };
+$("done").onclick = e => {
+  const id = e.target.dataset?.flag; if (!id) return;
+  const on = !st.flags[id]; if (on) st.flags[id] = { note: "" }; else delete st.flags[id];
+  e.target.setAttribute("aria-pressed", on); e.target.nextElementSibling.hidden = !on; save();
+};
+$("done").oninput = e => { const id = e.target.dataset?.note; if (id && st.flags[id]) { st.flags[id].note = e.target.value; clearTimeout(saveT); saveT = setTimeout(save, 700); } };
+$("copy").onclick = async () => { try { await navigator.clipboard.writeText(report()); $("note").textContent = "Copied. Paste it into the chat with Claude."; } catch { $("note").textContent = "Copying was blocked on this device. Your results are still saved here."; } };
+$("again").onclick = () => { $("sure").hidden = false; $("yes").focus(); };
+$("no").onclick = () => { $("sure").hidden = true; };
+$("yes").onclick = () => { prev = st; st = fresh(); save(); ask(); };
+const hot = () => window.claude?.hot?.snapshot(() => ({ st, prev, view, draft: $("answer").value }));
+
+async function boot(kept) {
+  try { data = await (await fetch("questions.json")).json(); } catch { $("begin").disabled = true; $("found").textContent = "The questions didn't load. Reload the page to try again."; return; }
+  try { st = JSON.parse(localStorage.getItem(KEY)); } catch {}
+  if (kept?.st) { ({ st, prev } = kept); }
+  offer(); $("begin").disabled = false;
+  if (kept?.view === "quiz") ask(kept.draft); else if (kept?.view === "done") results();
+  hot();
+  try {
+    const d = await window.claude?.use?.("db"); if (!d) return;
+    const snap = await d.collection("runs").orderBy("updated", "desc").limit(2).get(); db = d;
+    const rows = snap.docs.map(x => JSON.parse(JSON.stringify(x.data())));
+    if (!touched && rows[0] && rows[0].updated > (st?.updated || 0)) { st = rows[0]; prev = rows.slice(1).find(x => x.finished) || null; offer(); if (view === "quiz") ask(); else if (view === "done") results(); }
+    else if (st?.updated && !rows.some(x => x.id === st.id && x.updated >= st.updated)) save();
+  } catch { /* the page still works from this device's copy */ }
+}
+$("begin").disabled = true;
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data);
+}</script></body></html>

@@ -17,6 +17,7 @@ Long-term project for one learner. Start with `docs/SESSION_HANDOVER.md`, then `
 ## Commands
 - `python3 tools/check_curriculum.py`
 - `python3 tools/simulate_placement.py`
+- `python tools/build_trial.py` (needs `pyyaml`), then `node tools/test_trial.mjs` and `node tools/test_trial_page.cjs`
 - `python tools/check_units.py` (needs `pyyaml kiwipiepy==0.26.0`)
 - `python tools/build_corpus.py <krdict xml folder> <out folder>` rebuilds the example pool (also needs `defusedxml`)
 

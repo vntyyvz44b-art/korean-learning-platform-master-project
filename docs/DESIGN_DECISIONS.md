@@ -32,3 +32,4 @@ Add new entries. Do not rewrite old ones; mark them superseded.
 | 26 | 2026-12-30 | Placement marks inferred patterns *likely*, never known, and checks them in early practice | Simulation: inference hid about 18% of an uneven learner's gaps | Real results show inference is safe |
 | 27 | 2026-12-30 | Hallym syllable set not used; its creator will not be contacted | Learner's decision; licence asks for notice before use | Learner changes it |
 | 28 | 2026-12-30 | No history questions in placement; it finds its own starting unit | Learner's decision. Simulation: shorter for beginners, no less accurate | – |
+| 29 | 2026-12-30 | "I don't know" ends a pattern at once, with no second question. A pattern whose answers could not be judged is shown as *unclear*, not as a gap | Halves the test for a new learner in simulation; an unjudged answer is not evidence of a gap | Trial results show people say it too readily |

@@ -29,3 +29,8 @@
 ## 2026-12-30: placement pattern questions
 - 74 questions for 37 beginner patterns in `content/placement/patterns.yaml`, judged as right, right with a spelling note, wrong with a cause, or can't tell.
 - `check_units.py` tests them on 470 sample answers. History sitting removed; word sample cut from 40 to 30 per level.
+
+## 2026-12-30: placement trial page
+- `trial/`: a private page for the 74 pattern questions, for phone and tablet. Not the app.
+- The page's judge agrees with all 470 sample answers. Invented learners who say "I don't know" need about 12 questions (new), 23 (studied), 26 (patchy) or 29 (finished); see `tools/test_trial.mjs`.
+- Browser test covers going back, resuming on another device, disagreeing, restarting and working without shared storage. The storage in that test is simulated; real storage was checked separately with one record.
