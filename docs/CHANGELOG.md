@@ -34,3 +34,9 @@
 - `trial/`: a private page for the 74 pattern questions, for phone and tablet. Not the app.
 - The page's judge agrees with all 470 sample answers. Invented learners who say "I don't know" need about 12 questions (new), 23 (studied), 26 (patchy) or 29 (finished); see `tools/test_trial.mjs`.
 - Browser test covers going back, resuming on another device, disagreeing, restarting and working without shared storage. The storage in that test is simulated; real storage was checked separately with one record.
+
+## 2026-12-30: marking faults fixed after the first real use
+- Four questions (`g21-1`, `g21-2`, `g25-1`, `g25-2`) had mistake patterns that also fitted correct answers, so a correct variant not on the list could be marked wrong. Fixed; `check_units.py` now rejects any such pattern.
+- New cause "missing word". 인분 accepted as a counter for food portions (listed in the learner's dictionary).
+- `shows:` lets one answer count against another pattern: a wrong counter stops numbers being called *likely*.
+- Scattered gaps are no longer summed up as "Start with" one unit.

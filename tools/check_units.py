@@ -150,7 +150,7 @@ def judge(q, answer, macros):
 bank = yaml.safe_load((ROOT / "content/placement/patterns.yaml").read_text("utf-8"))
 with open(ROOT / "content/placement/blueprint.csv", encoding="utf-8") as f:
     need = {r["concept"] for r in csv.DictReader(f) if r["sitting"] == "2"}
-CAUSES = {"particle", "conjugation", "spelling", "word choice", "word order", "register", "tense/aspect"}
+CAUSES = {"particle", "conjugation", "spelling", "word choice", "word order", "missing word", "register", "tense/aspect"}
 per, seen_ids, tested = collections.Counter(), set(), collections.Counter()
 taught_text = {norm(x["ko"]) for p in (ROOT / "content/units").glob("*.yaml")
                for u in [yaml.safe_load(p.read_text("utf-8"))] for x in u["dialogue"] + u["more_examples"]}
@@ -161,6 +161,14 @@ for q in bank["questions"]:
     seen_ids.add(q["id"])
     if norm(q["answer"]) in taught_text: problems.append(f"{where}: answer already appears in a lesson")
     if set(q["wrong"].values()) - CAUSES: problems.append(f"{where}: unknown error cause")
+    # A mistake pattern that also fits a correct answer would condemn any correct variant not listed under "right"
+    if q.get("type") != "fill":
+        for a in [q["answer"], *q["tests"]["right"], *q["tests"].get("near", []), *bank["never_wrong"].get(q["id"], [])]:
+            for p in q["wrong"]:
+                if re.search(p, norm(a)): problems.append(f"{where}: mistake pattern {p!r} also fits {a}")
+    for g, p in q.get("shows", {}).items():
+        for a in [q["answer"], *q["tests"]["right"]]:
+            if not re.search(p, norm(a)): problems.append(f"{where}: 'shows {g}' does not fit {a}")
     if q.get("type") == "fill" and q["line"].replace("___", q["tests"]["right"][0]) != q["answer"]:
         problems.append(f"{where}: gap and answer do not fit")
     if q.get("type") != "fill" and judge(q, q["answer"], bank["macros"]) != "right":

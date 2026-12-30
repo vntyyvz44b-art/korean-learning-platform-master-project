@@ -17,7 +17,6 @@ Last updated 2026-12-30, session 1, second part.
 - See `KNOWN_ISSUES.md`, above all numbers 1, 2 and 6.
 
 ## Waiting on the learner
-- Taking the pattern test and marking results they disagree with.
 - Their opinion of the two sample units.
 - Which sample voices are clear and pleasant.
 
@@ -26,5 +25,5 @@ Cloud environment for this project: `korean-learning-platform`.
 ## Next steps, in order
 1. Read the 2020 official notice (K1c); use its achievement standards for can-do statements.
 2. Fill the tense-consonant gap in ear training: Commons, Zeroth-Korean (`spikes/ear-training-audio`). Choose a spoken-frequency source.
-3. Read the learner's trial results, fix the questions they show to be wrong, then write the other sittings from `blueprint.csv`.
+3. The learner has finished the pattern test and marking faults it exposed are fixed. Read the results from the artifact's database, build practice for the gaps first, then write the other sittings from `blueprint.csv`.
 4. Begin Phase 2, foundation, for phone and tablet.

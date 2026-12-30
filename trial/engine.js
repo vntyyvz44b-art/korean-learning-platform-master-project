@@ -51,6 +51,9 @@
       }
     };
     const { value, done } = steps().next();
+    // An answer that got another pattern wrong (a counter, say) is evidence against calling that pattern "likely"
+    for (const id of asked) for (const [g, p] of Object.entries(byId[id].shows || {}))
+      if (res[g] === "likely" && answers[id].text && !new RegExp(p).test(norm(answers[id].text))) res[g] = "unclear";
     return { next: done ? null : value, results: res, asked };
   }
   root.Engine = { norm, judge, run };

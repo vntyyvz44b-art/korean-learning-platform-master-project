@@ -35,4 +35,6 @@ for (const [name, make] of Object.entries(kinds)) for (const miss of ["dk", "wro
 }
 const none = {}; all.forEach(g => [1, 2].forEach(i => none[`${g}-${i}`] = { dk: true }));
 if (Object.values(run(data, none).results).some(v => v !== "gap")) fail("all 'don't know' should give only gaps");
+{ const a = {}; let r; while ((r = run(data, a)).next) a[r.next] = r.next.startsWith("g32") || r.next.startsWith("g34") || r.next.startsWith("g37") || r.next.startsWith("g13") || r.next.startsWith("g25") || r.next.startsWith("g31") ? { dk: true } : { text: r.next === "g21-1" ? "아홉 시부터 여섯까지" : tests[r.next].right[0] };
+  if (a["g21-1"] && r.results.g12 === "likely") fail("a missing counter must stop numbers being called likely"); if (!a["g21-1"]) fail("counter case not reached"); }
 console.log(bad, "problems"); process.exit(bad ? 1 : 0);

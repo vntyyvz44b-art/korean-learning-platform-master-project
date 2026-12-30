@@ -6,7 +6,7 @@
 4. About half the research papers are known only from summaries (grade B). The 2020 official notice (K1c) was only skimmed.
 5. Competitors not used hands-on; several entries are background knowledge.
 6. Lesson voices are chosen but their naturalness is unjudged, and speech recognisers cannot judge it. Real recordings found for plain and aspirated openings only (FLEURS); nothing confirmed for tense sounds (`spikes/ear-training-audio`). No spoken-frequency source chosen; the standard gives levels, not frequency.
-7. Placement: only the 74 pattern questions are written, now in a trial page (`trial/`). Learners whose answers often cannot be judged get many more questions (up to about 70 in simulation). The page has not been tried on a real phone or with a Korean on-screen keyboard. No learner has answered them, no Korean speaker has checked them, and accuracy is only simulated.
+7. Placement: only the 74 pattern questions are written, now in a trial page (`trial/`). Learners whose answers often cannot be judged get many more questions (up to about 70 in simulation). The page has not been tried on a real phone or with a Korean on-screen keyboard. One learner has answered part of them, no Korean speaker has checked them, and accuracy is only simulated.
 8. Only units 1 and 4 are written. The other ten are titles and concept lists.
 9. Answer patterns in the sample units were tested on 47 answers written by their author. Real answers will show gaps.
 10. The repository is public. Keep learner data, recordings and personal details out of it.

@@ -57,7 +57,7 @@ small,.small{font-size:15px}
 <p style="margin-top:26px"><button class="plain" id="back">Go back one question</button></p></div></main>
 
 <main id="done" hidden><div class="band field"><h1 id="headline"></h1><p id="sum"></p><div id="first"></div></div>
-<div class="band"><h2>Every pattern</h2><p class="small"><b>Known</b> means you produced it correctly once here. <b>Likely</b> means something harder that needs it was right, so it still needs a check. <b>Unclear</b> means your answers may be fine but didn't show the pattern.</p><div id="units"></div>
+<div class="band"><h2>Every pattern</h2><p class="small"><b>Known</b> means you produced it correctly once here. <b>Likely</b> means something harder that needs it was right, so it still needs a check. <b>Unclear</b> means your answers may be fine but didn't show the pattern, or used it differently in different places.</p><div id="units"></div>
 <p class="small">Respect for elders, formal announcements and casual speech come in a later part.</p></div>
 <div class="band"><h2>Your answers</h2><p>Disagree with anything? Tap the button and add a note if you like.</p><div id="review"></div>
 <details id="okbox"><summary>Answers marked right</summary><div id="oklist"></div></details></div>
@@ -69,7 +69,7 @@ small,.small{font-size:15px}
 <script>{
 const $ = i => document.getElementById(i), KEY = "korean-pattern-check";
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const CAUSE = { particle: "the particle", conjugation: "the form of the word", spelling: "spelling", "word choice": "the choice of word", "word order": "word order", register: "politeness", "tense/aspect": "the tense" };
+const CAUSE = { particle: "the particle", conjugation: "the form of the word", spelling: "spelling", "word choice": "the choice of word", "word order": "word order", "missing word": "a missing word", register: "politeness", "tense/aspect": "the tense" };
 const LABEL = { known: "Known", likely: "Likely", unclear: "Unclear", gap: "Gap", new: "Not reached" };
 let data, st = null, prev = null, db = null, shown = 0, helped = false, view = "start", touched = false, chain = Promise.resolve(), saveT;
 const fresh = () => ({ id: "r" + Date.now(), started: new Date().toISOString(), updated: 0, answers: {}, order: [], flags: {}, finished: false });
@@ -106,7 +106,8 @@ function results() {
   const r = outcome(), all = data.units.flatMap(u => u.concepts), s = g => r.results[g] || "new";
   const tally = k => all.filter(g => s(g) === k).length, todo = all.filter(g => ["gap", "new"].includes(s(g)));
   const at = data.units.find(u => u.concepts.includes(todo[0]));
-  $("headline").textContent = at ? `Start with “${at.title}”` : "You can use all of these patterns";
+  const early = at && at.concepts.filter(g => todo.includes(g)).length / at.concepts.length >= .5;   // most of that unit is missing
+  $("headline").textContent = !at ? "No gaps found in these patterns" : early ? `Start with “${at.title}”` : todo.length === 1 ? "One pattern to work on" : `${todo.length} patterns to work on`;
   const parts = ["known", "likely", "unclear", "gap", "new"].filter(tally).map(k => `${tally(k)} ${LABEL[k].toLowerCase()}`);
   $("sum").textContent = `Out of ${all.length} beginner patterns: ${parts.join(", ")}.`;
   $("first").innerHTML = todo.length ? `<h2>Work on these first</h2><ol>${todo.slice(0, 3).map(g => `<li><b>${esc(data.names[g])}</b><br>${esc(data.purpose[g])}</li>`).join("")}</ol>` : "";

@@ -29,7 +29,7 @@ assert not missing, missing
 out = {"macros": bank["macros"], "units": [u for u in units if u["concepts"]],
        "needs": {g: [n.strip() for n in concepts[g][3].split(",") if n.strip() in tested] for g in sorted(tested)},
        "names": {g: concepts[g][1] for g in sorted(tested)}, "purpose": {g: concepts[g][4] for g in sorted(tested)},
-       "questions": [{k: q[k] for k in ("id", "type", "ask", "line", "answer", "right", "near", "wrong") if k in q}
+       "questions": [{k: q[k] for k in ("id", "type", "ask", "line", "answer", "right", "near", "wrong", "shows") if k in q}
                      | {"words": [[w, GLOSS[w]] for w in q["words"]]} for q in bank["questions"]]}
 (ROOT / "trial/questions.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), "utf-8")
 # Known judgements for tools/test_trial.mjs; not part of the page

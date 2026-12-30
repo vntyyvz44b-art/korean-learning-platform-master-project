@@ -49,7 +49,7 @@ All states are calculated from events, so the rules can be improved later withou
 
 ## 5. Error causes
 
-`particle`, `conjugation`, `spelling`, `spacing`, `word choice`, `word order`, `register`, `honorific`, `tense/aspect`, `sound contrast`, `sound change`, `English transfer`, `slip`, `valid alternative`, `unknown`.
+`particle`, `conjugation`, `spelling`, `spacing`, `word choice`, `word order`, `missing word`, `register`, `honorific`, `tense/aspect`, `sound contrast`, `sound change`, `English transfer`, `slip`, `valid alternative`, `unknown`.
 
 Spacing is reported but does not fail an answer. An error becomes a **pattern** after 3+† occurrences in different contexts. It then triggers a short lesson and contrast practice, and later a retest with unseen sentences at about 3 and 14 days†.
 
