@@ -1,0 +1,75 @@
+id: u01
+title: Introduce yourself
+can_do: I can say who I am, say what I am not, and ask who someone is.
+concepts: [g01, g02, g03, g04, s05, s08]
+extra_words: []            # words above national level 2
+names: [민준, 김민준, 에마, 한승규, 지수]
+situation: You meet 민준 at a language exchange. You are adults who have just met, so both use 해요체.
+
+dialogue:
+  - {who: 민준, ko: "안녕하세요? 저는 김민준이에요.", en: "Hello. I'm Kim Minjun.", status: adapted, src: 71340, change: "안녕하세요. 저는 지수의 담임 선생님이에요 -> name"}
+  - {who: 에마, ko: "안녕하세요? 저는 에마예요.", en: "Hello. I'm Emma.", status: adapted, src: 71340, change: name}
+  - {who: 에마, ko: "만나서 반갑습니다.", en: "Nice to meet you.", status: attested, src: 14066}
+  - {who: 민준, ko: "에마 씨는 학생이에요?", en: "Are you a student, Emma?", status: composed, frames: ["씨는 ", "학생이에요"]}
+  - {who: 에마, ko: "네, 학생이에요. 민준 씨도 학생이에요?", en: "Yes, I'm a student. Are you a student too?", status: composed, frames: ["네, [^/]*(이에요|예요)", "씨도 ", "학생이에요"]}
+  - {who: 민준, ko: "아니요, 학생이 아니에요. 회사원이에요.", en: "No, I'm not a student. I'm an office worker.", status: composed, frames: ["아니요, [^/]*(이에요|예요|아니에요)", "이 아니에요", "회사원이"]}
+  - {who: 에마, ko: "저분은 누구세요?", en: "Who is that?", status: attested, src: 24482}
+  - {who: 민준, ko: "제 친구예요.", en: "That's my friend.", status: adapted, src: 67258, change: "동생이에요 -> 친구예요"}
+
+more_examples:
+  - {ko: "저는 학생입니다.", en: "I am a student. (formal)", status: attested, src: 85851}
+  - {ko: "이분이 제 선생님이세요.", en: "This is my teacher.", status: attested, src: 71152}
+  - {ko: "제 이름은 한승규입니다.", en: "My name is Han Seunggyu. (formal)", status: attested, src: 86232}
+  - {ko: "지수는 아직 학생이야.", en: "Jisu is still a student. (casual)", status: attested, src: 86232}
+
+explain:
+  - "이에요 / 예요: 'is'. After a final consonant use 이에요 (학생이에요). After a vowel use 예요 (친구예요)."
+  - "은 / 는 sets up what you are talking about: 저는 ... = 'as for me ...'. If it is already clear, Koreans usually leave it out: 네, 학생이에요."
+  - "이 / 가 picks out which one. 'Who is your teacher?' '이분이 제 선생님이세요.'"
+  - "'Is not' keeps 이/가 before 아니에요: 학생이 아니에요."
+  - "Say 에마 씨, not 당신. Korean normally uses a name or title where English uses 'you'."
+  - "Do not add 씨 to your own name."
+sound:
+  - {write: 학생이에요, say: 학쌩이에요, note: "ㅅ tenses after ㄱ"}
+  - {write: 이분이, say: 이부니, note: "ㄴ slides into the empty ㅇ"}
+  - {write: 반갑습니다, say: 반갑씀니다, note: "ㅂ sounds like ㅁ before ㄴ"}
+
+exercises:
+  - id: u01-e1
+    type: produce
+    silent: true
+    prompt: "Someone asks 학생이에요? You are not a student. Answer in a full sentence."
+    accept: "(아니요)?(저는|전)?(학생|대학생)(이|은)?(아니에요|아녜요|아닙니다)"
+    ok: ["아니요, 저는 학생이 아니에요.", "학생이 아니에요.", "학생 아니에요", "저는 학생이 아닙니다."]
+    bad: ["저는 학생을 아니에요.", "저는 학생이에요.", "저는 학생 안 이에요.", "학생이 아니요.", "학생이 아니예요."]
+    spelling: {"아니예요": "아니에요"}
+  - id: u01-e2
+    type: produce
+    silent: true
+    prompt: "Point to one person in a group photo: 'This person is my friend.' Use 이 사람."
+    accept: "이사람(이|은)(제|내)친구(예요|입니다|야)"
+    ok: ["이 사람이 제 친구예요.", "이 사람은 제 친구예요.", "이 사람이 제 친구입니다."]
+    bad: ["이 사람이 제 친구이에요.", "이 사람를 제 친구예요.", "이 사람이 저 친구예요."]
+    note: "Both 이 and 은 are right. 이 answers 'which one is your friend?'; 은 tells us about this person."
+  - id: u01-e3
+    type: contrast
+    silent: true
+    prompt: "Your friend asks: 누가 선생님이에요? Complete: 이분___ 선생님이세요."
+    accept: "이"
+    ok: ["이"]
+    bad: ["은", "가", "를"]
+    note: "The question asks which person, so the answer is marked with 이."
+  - id: u01-e4
+    type: listen
+    silent: false
+    prompt: "Hear two people introduce themselves. Who is a student?"
+    script: ["저는 학생이에요.", "저는 학생이 아니에요."]
+    note: "Listen for 이에요 against 이 아니에요."
+
+task:
+  prompt: "Write or say four sentences to introduce yourself to a new classmate, then ask one question back."
+  checklist: ["greeting", "name with 이에요/예요", "one thing you are", "one thing you are not", "a question", "no 당신"]
+  model_note: "Marked by checklist and self-comparison. Free text is not machine-graded."
+
+retest:   # unseen sentences, used 3 and 14 days later
+  - {prompt: "Tell someone: 'My friend is not a teacher.'", accept: "(제|내)친구(는|가)선생님(이|은)?(아니에요|아녜요|아닙니다)", ok: ["제 친구는 선생님이 아니에요."], bad: ["제 친구는 선생님을 아니에요.", "제 친구는 선생님이에요."]}
