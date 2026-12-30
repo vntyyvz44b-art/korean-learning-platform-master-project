@@ -1,0 +1,21 @@
+# Design decisions
+
+Add new entries. Do not rewrite old ones; mark them superseded.
+
+| # | Date | Decision | Why | Would change if |
+|---|---|---|---|---|
+| 1 | 2026-12-30 | Track each item separately for read, hear, write, speak | Practice is skill-specific (L6) | Data show strong transfer for this learner |
+| 2 | 2026-12-30 | Store events; calculate states | Rules will change | – |
+| 3 | 2026-12-30 | One engine with environments as views | Avoid ten shallow products | – |
+| 4 | 2026-12-30 | FSRS behind an interface | Good enough, open; edge over baseline small (T1) | Better simple option |
+| 5 | 2026-12-30 | Cap reviews; hide debt | Main spaced-repetition complaint | Retention falls too far |
+| 6 | 2026-12-30 | Answers are sets of variants; "I can't tell" is allowed | Kiwi test; flexible Korean | Reliable open evaluator appears |
+| 7 | 2026-12-30 | No overall pronunciation score | No sound basis found | Validated tool for learner Korean |
+| 8 | 2026-12-30 | National standard for coverage, own sequence | Textbooks disagree (K10) | – |
+| 9 | 2026-12-30 | 해요체 first; 반말 recognition in band 1 | Useful and polite; learner's goals | Reviewer objects |
+| 10 | 2026-12-30 | Local-first web app, no accounts at first | Privacy, offline, cost | Learner needs sync early |
+| 11 | 2026-12-30 | AI optional | Cost and unreliability | – |
+| 12 | 2026-12-30 | "Thinking in Korean" is an exercise property | No separate evidence | Evidence found |
+| 13 | 2026-12-30 | Korean World starts as small scenes; coins from tasks, cosmetics only | Education first | Learner testing |
+| 14 | 2026-12-30 | Only a qualified human can mark Korean `reviewed` | AI checking AI is not validation | – |
+| 15 | 2026-12-30 | First build is one narrow slice across all skills | Tests the riskiest assumptions early | – |
